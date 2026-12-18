@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.0.0 — 2026-12-18
+- Lesson: in a rehearsal run on a sample Kotlin project the reviewer could not run its commands, wrote its blocking finding only in its last message, and `no-open-blocking` passed with nothing in the review. QA could likewise say "done" without having run the app.
+- Change: stages `qa-run`, `review-light` and `review-full` have `x-review: true` (Open Factory Profile, "Review stages"): the worker must leave a verdict in the review, and a `REJECT` needs an open blocking thread, or the stage starts again. Their stage prompts and `write-orf` (2.0.1 → 2.1.0) say how. A check, not a prompt, decides.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates.
+
 ## 3.0.1 — 2026-12-18
 - Lesson: a real headless run showed that Claude Code denies a here-document even when the command has an allow rule, so the `write-orf` skill's second form could never run. The inline form, also over several lines and with an escaped single quote, runs.
 - Change: `write-orf` 2.0.0 → 2.0.1: the here-document form is gone; a single quote in a body is written as `'\''`.
