@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.1 — 2026-12-18
+- Lesson: a real headless run showed that Claude Code denies a here-document even when the command has an allow rule, so the `write-orf` skill's second form could never run. The inline form, also over several lines and with an escaped single quote, runs.
+- Change: `write-orf` 2.0.0 → 2.0.1: the here-document form is gone; a single quote in a body is written as `'\''`.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates.
+
 ## 3.0.0 — 2026-12-18
 - Lesson: 32 headless Claude Code runs showed that a worker can do only what an allow rule covers, since nobody can be asked; that the shared guard blocked QA from writing its own acceptance tests; and that a `Stop` hook that exits 2 loops until the turn limit. The runtime now owns git and the pull request, talks to no tracker, and gives every stage the review so far as input.
 - Change:

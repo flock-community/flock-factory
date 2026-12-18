@@ -2,7 +2,7 @@
 name: write-orf
 description: How to record review results, risk grades and assumptions as Open Review Format events. Use whenever you comment on, grade or resolve anything in a diff.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Write ORF
@@ -17,14 +17,7 @@ factory review append '{ "type": "comment",
     "body": "Input: a price in USD. Expected: rejected. Actual: stored as EUR." } }'
 ```
 
-When a body contains a single quote, pass `-` and give the event on standard input:
-
-```sh
-factory review append - <<'EOF'
-{ "type": "comment",
-  "comment": { "id": "builder-1", "reply_to": "reviewer-1", "body": "Money now rejects a currency that isn't EUR." } }
-EOF
-```
+Keep the whole event inside one pair of single quotes. Write a single quote in a body as `'\''`. A here-document (`<<EOF`) is denied.
 
 The runtime fills in who wrote the event and when; leave those fields out, in the event and in its tags.
 
