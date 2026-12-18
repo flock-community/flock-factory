@@ -1,12 +1,11 @@
 {
   "permissions": {
     "deny": [
-      "Edit(src/acceptanceTest/**)", "Write(src/acceptanceTest/**)",
-      "Edit(config/detekt/**)", "Write(config/detekt/**)",
-      "Edit(src/test/kotlin/architecture/**)", "Write(src/test/kotlin/architecture/**)",
+      "Edit(config/detekt/**)",
+      "Edit(src/test/kotlin/architecture/**)",
       "Edit(src/main/resources/db/migration/**)",
-      "Edit(.github/**)", "Write(.github/**)",
-      "Edit(.claude/**)", "Write(.claude/**)"
+      "Edit(.github/**)",
+      "Edit(.claude/**)"
     ]
   }
 }

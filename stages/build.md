@@ -1,2 +1,2 @@
-Implement the ticket test-first. Run `./gradlew check` before you stop; your session cannot end while it fails.
-On rework, fix exactly the failures you were given and record `applied` for each ORF thread.
+Implement the ticket test-first. Run `./gradlew test` before you stop.
+On rework, fix exactly the failures you were given and reply to each ORF thread with what you changed.

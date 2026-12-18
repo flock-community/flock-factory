@@ -1,8 +1,15 @@
 {
+  "permissions": {
+    "allow": [
+      "Edit(src/**)", "Edit(build.gradle.kts)", "Edit(settings.gradle.kts)", "Edit(gradle/libs.versions.toml)",
+      "Bash(./gradlew:*)", "Bash(factory review append:*)"
+    ],
+    "deny": ["Edit(src/acceptanceTest/**)"]
+  },
   "hooks": {
     "Stop": [
       { "hooks": [ { "type": "command",
-        "command": "./gradlew check -q || { echo 'gradlew check fails: fix it before you stop' >&2; exit 2; }",
+        "command": "grep -Eq '\"stop_hook_active\": ?true' && exit 0; ./gradlew test -q || { echo 'gradlew test fails: fix it before you stop' >&2; exit 2; }",
         "timeout": 1800 } ] }
     ]
   }

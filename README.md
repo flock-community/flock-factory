@@ -5,8 +5,10 @@ Flock's software factory as code: agents, prompts, skills, gates and benchmarks,
 ## The flow
 
 - **Define:** an idea becomes tickets with Given/When/Then examples. You approve them.
-- **Deliver**, one approved ticket per run: build and acceptance tests in parallel → `./gradlew check` → risk grading → QA run of the app → light review (risk < 0.3) or full review with verifier → you merge. Every failed check or blocking finding goes back to build, at most 3 rounds, then you decide.
+- **Deliver**, one approved ticket per run: build and acceptance tests in parallel → `./gradlew check` → risk grading → QA run of the app → light review (risk < 0.3) or full review with verifier → a pull request. The run ends there; you merge it. Every failed check or blocking finding goes back to build, at most 3 rounds, then you decide.
 - **Learn:** after each run the retro worker proposes changes to this repo as pull requests. They merge only when the `core` benchmark shows no regression.
+
+A run starts in the product repo, from the control room or a terminal: `factory run start <factory> --idea …` for Define, `factory run start <factory> --input <ticket file> --ticket <key>` for Deliver. The factory talks to no tracker; the key is only a label for tracing.
 
 ## Layout
 
@@ -16,8 +18,8 @@ Flock's software factory as code: agents, prompts, skills, gates and benchmarks,
 | `workers/` | Nine agents: foreman, ticket-writer, builder, qa, risk, reviewer, verifier, ops, retro |
 | `stages/` | Stage prompts |
 | `skills/`, `workers/*/skills/` | Our own skills (versioned) |
-| `hooks/claude-code/` | Protected paths for every agent; the builder's stop hook |
-| `automations/` | Idea → tickets, approved ticket → delivery, production watch, retro after merge |
+| `hooks/claude-code/` | `guard`: protected paths for every worker. One folder per worker: what it may change and run; the builder's stop hook |
+| `automations/` | Production watch, retro after merge |
 | `benchmarks/core/` | The eval set: past tickets with hidden tests |
 | `CHANGELOG.md` | Every version: lesson, change, eval result |
 

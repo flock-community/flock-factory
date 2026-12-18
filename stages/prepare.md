@@ -1,1 +1,1 @@
-Create the branch `<ticket-key>-<slug>` from main. Collect the ticket, its examples and linked ADRs as the run input.
+Collect the ticket, its examples and the linked ADRs. Your summary is the input of the stages after you, so put all three in it, complete.

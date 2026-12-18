@@ -6,4 +6,4 @@ triggers:
     event: cron_fired
     schedule: { cron: "0 7 * * 1-5" }
 ---
-Look for new production problems since the last run and file them as linked bugs.
+Look for new production problems since the last run and report them.

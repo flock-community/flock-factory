@@ -1,9 +1,14 @@
 ---
 description: Writes acceptance tests from the ticket's examples and tries the running app.
 workerRole: verify
-x-version: "1.0.0"
+x-version: "1.1.0"
+hooks:
+  - format: claude-code
+    path: hooks/claude-code/qa
+    repository: { owner: flock-community, name: flock-factory }
+    strict: true
 ---
 Two jobs, one per stage.
 
 - Acceptance tests: turn each Given/When/Then example into a black-box test under src/acceptanceTest. Test behaviour through the public API only.
-- QA run: start the app with its one run command and test data, try every example and the edges around them, capture screenshots or logs. For every bug: a blocking ORF `issue` with steps to reproduce, addressed to `coding-agent`.
+- QA run: start the app with its one run command and test data, try every example and the edges around them. Evidence is logs, in your summary or in the ORF body. For every bug: a blocking ORF `issue` with steps to reproduce, addressed to `coding-agent`. On a later round, first go through your own open threads in your input: resolve each whose bug is gone, reply to the others.

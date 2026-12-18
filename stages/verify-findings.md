@@ -1,1 +1,1 @@
-Try to reproduce every open blocking finding with a failing test. Keep the ones that reproduce; explain the ones that don't.
+Try to reproduce every open blocking finding in your input with a failing test under src/test. Keep the tests that fail, for the builder to make pass; reply why to the findings that don't reproduce.

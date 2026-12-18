@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.0 — 2026-12-18
+- Lesson: 32 headless Claude Code runs showed that a worker can do only what an allow rule covers, since nobody can be asked; that the shared guard blocked QA from writing its own acceptance tests; and that a `Stop` hook that exits 2 loops until the turn limit. The runtime now owns git and the pull request, talks to no tracker, and gives every stage the review so far as input.
+- Change:
+  - Permissions per worker in `hooks/claude-code/<worker>` (builder, qa, reviewer, risk, verifier), named in each worker's frontmatter. `guard` no longer denies `src/acceptanceTest/**`; the builder is denied it instead.
+  - The builder's stop hook runs `./gradlew test` instead of `check`, so it doesn't compile QA's half-written acceptance tests in the shared worktree; it forces one more attempt, then lets go. `verify-build` still runs the full `check`.
+  - Stage `merge` and its gate replaced by `handover`, which writes the pull request's description; a person merges outside the run. No worker commits, branches or opens a pull request.
+  - Jira removed: MCP server, `JIRA_TOKEN`, automations `define-on-idea` and `deliver-on-approved`. Tickets and ops reports are the worker's result.
+  - ORF is written with `factory review append`. The builder never has the commit, so it no longer records `applied`: it replies with what it changed and the thread's author closes it. The verifier keeps a failing test under `src/test` for every finding it confirms, for the builder to make pass. QA evidence is logs, no screenshots.
+  - Reviewer, QA and risk first go through their own open threads on a later round and close what is fixed; otherwise `no-open-blocking` never passes and an old risk grade keeps the review heavy.
+  - The foreman's prompt says what it does now: choose an edge when asked, write the `prepare`, `verify-build` and `handover` summaries.
+  - Versions: builder, foreman, qa, reviewer, risk, verifier 1.0.0 → 1.1.0; ticket-writer, ops 1.0.0 → 2.0.0; skills write-orf, ticket-with-examples 1.0.0 → 2.0.0.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates.
+
 ## 2.0.0 — 2026-12-18
 - Lesson: which edge follows a gate's answer was only prose ("The gate answered 'revise'"), so a runtime would need a model to decide after a human gate (flock-factory-tools M2).
 - Change: gates `approve` and `merge` declare `x-answers` and their edges follow the answer through `x-when`; stage `ticket` may ask questions (`x-questions`). Answers and routes are the same as before.
