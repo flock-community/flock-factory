@@ -1,0 +1,35 @@
+# flock-factory
+
+Flock's software factory as code: agents, prompts, skills, gates and benchmarks, in [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) v0.2.0 with the [Open Factory Profile](https://github.com/flock-community/open-factory-profile) 0.1. Reviews are recorded in [Open Review Format](https://github.com/flock-community/open-review-format). It runs on [flock-factory-tools](https://github.com/flock-community/flock-factory-tools), which is still being built.
+
+## The flow
+
+- **Define:** an idea becomes tickets with Given/When/Then examples. You approve them.
+- **Deliver**, one approved ticket per run: build and acceptance tests in parallel → `./gradlew check` → risk grading → QA run of the app → light review (risk < 0.3) or full review with verifier → you merge. Every failed check or blocking finding goes back to build, at most 3 rounds, then you decide.
+- **Learn:** after each run the retro worker proposes changes to this repo as pull requests. They merge only when the `core` benchmark shows no regression.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `factory.yaml` | Repositories, defaults, downloaded skills (pinned), learning loop, blueprint |
+| `workers/` | Nine agents: foreman, ticket-writer, builder, qa, risk, reviewer, verifier, ops, retro |
+| `stages/` | Stage prompts |
+| `skills/`, `workers/*/skills/` | Our own skills (versioned) |
+| `hooks/claude-code/` | Protected paths for every agent; the builder's stop hook |
+| `automations/` | Idea → tickets, approved ticket → delivery, production watch, retro after merge |
+| `benchmarks/core/` | The eval set: past tickets with hidden tests |
+| `CHANGELOG.md` | Every version: lesson, change, eval result |
+
+## Changing the factory
+
+Every change is a pull request with a version bump (see the profile, §7) and a `CHANGELOG.md` entry. Paths listed in `x-learning.humanOnly` are changed by people only. Validate with the schemas in the profile repo; editors pick them up from the `yaml-language-server` line.
+
+## Before the first run
+
+- Replace the placeholder product repo `flock/price-service` in `factory.yaml` with the pilot repo.
+- Replace the benchmark task with real past tickets of that repo, pinned to real commits.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
