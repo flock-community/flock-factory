@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "5.0.0"
+x-version: "6.0.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -68,8 +68,8 @@ blueprint:
   worker: foreman
   start:
     to:
-      - { stage: ticket,  when: "The run starts from an idea or a request." }
-      - { stage: prepare, when: "The run starts from an approved ticket." }
+      - { stage: ticket,  when: "The run starts from an idea or a request: no ticket key.", x-when: { ticket: false } }
+      - { stage: prepare, when: "The run starts from an approved ticket: it has a ticket key.", x-when: { ticket: true } }
   stages:
     # ---- Define: idea -> approved tickets. Each approved ticket starts its own delivery run.
     ticket:
@@ -111,7 +111,7 @@ blueprint:
 
     verify-build:
       worker: foreman
-      prompt: Summarise what changed.
+      prompt: "Summarise what changed. Don't judge the build: the runtime runs the check after you."
       x-join: [build, acceptance-tests]
       x-check:
         checks: [{ run: "./gradlew check", timeout: 1800 }]
@@ -122,6 +122,8 @@ blueprint:
       worker: risk
       prompt: { file: stages/risk.md }
       outputs: A risk tag per hunk and one on the diff, in ORF.
+      x-check:
+        checks: [{ orf: { hasTag: risk } }]
       to: qa-run
 
     qa-run:

@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.0.0 — 2026-12-19
+- Lesson: a third rehearsal (12 runs, all 10 delivery runs done) showed the foreman sending an approved ticket to the ticket stage twice; a risk worker that wrote no tag passing unnoticed; the foreman writing "not verified" because it has no shell, although the runtime's check had passed, and the handover then telling the person to run the check themselves; a reviewer marking a broken ADR as not blocking.
+- Change:
+  - `start` follows the ticket key (`x-when: { ticket: … }`): with a key the run delivers, without one it writes tickets. No worker chooses.
+  - `risk` has a check `hasTag: risk`: without a grade the stage runs again.
+  - `verify-build` and `handover` say the runtime's checks are the record; the foreman (1.1.0 → 1.2.0) is told it needs no shell.
+  - The reviewer (1.1.0 → 1.2.0) is told what blocks: wrong behaviour, a missed example, a broken ADR. `build` names `factory review append` for replies.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates.
+
 ## 5.0.0 — 2026-12-18
 - Lesson: a second rehearsal (four runs) showed that a blocking finding from the reviewer could never close: `qa-run` checked everyone's open threads, and it comes before the reviewer's next turn, so both runs with a reviewer finding ended in escalation. QA and the verifier left probe tests behind that nobody could delete; one became a blocking finding, one broke `./gradlew check`. The risk worker gave verdicts under the reviewer's ids.
 - Change:
