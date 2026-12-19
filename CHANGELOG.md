@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.0.0 — 2026-12-19
+- Lesson: a fourth rehearsal (6 runs; a reviewer's blocking finding was raised, fixed and closed by its author for the first time) showed a ticket that changes behaviour an older acceptance test pins could not be delivered: QA may not touch the old test, the builder may not touch any acceptance test, and a failed build check went back to the builder only. The risk worker raised the diff's grade to 0.6 in every run, so the light review was never reached. The builder could not write the lock file doctor asks for. The handover signed the pull request "Generated with Claude Code" and called an edge condition a failed check. A reviewer's event broke on an apostrophe three times.
+- Change:
+  - `verify-build` fails to `prepare`, not `build`: the builder and QA both get the failed check.
+  - QA (1.2.0 → 1.3.0) changes an older acceptance test when the ticket changes what it pins, and runs the app with `./gradlew run`.
+  - The risk worker (1.3.0 → 1.4.0) grades the diff at exactly its highest hunk.
+  - The builder (1.1.0 → 1.2.0) may write `gradle.lockfile` and updates it with the dependencies.
+  - `handover`: no signature; an edge condition is a route, not a failure. `verify-build`: no caveats of its own.
+  - `write-orf` (2.1.2 → 2.1.3): an apostrophe is written `\u0027`; a reply has no `blocking`.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates.
+
 ## 6.1.0 — 2026-12-19
 - Lesson: nobody defined the `risk` tag, so a run's log said 0.4 without saying what 0.4 asks of a reader, and the review page had no groups to order the diff by. The risk worker's "one line: why, and the question" had no fixed place, so a reader of the log couldn't tell them apart.
 - Change:

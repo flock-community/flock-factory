@@ -1,7 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Edit(src/**)", "Edit(build.gradle.kts)", "Edit(settings.gradle.kts)", "Edit(gradle/libs.versions.toml)",
+      "Edit(src/**)", "Edit(build.gradle.kts)", "Edit(settings.gradle.kts)", "Edit(gradle/libs.versions.toml)", "Edit(gradle.lockfile)",
       "Bash(./gradlew:*)", "Bash(factory review append:*)"
     ],
     "deny": ["Edit(src/acceptanceTest/**)"]
