@@ -1,10 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Edit(src/**)", "Edit(build.gradle.kts)", "Edit(settings.gradle.kts)", "Edit(gradle/libs.versions.toml)", "Edit(gradle.lockfile)",
+      "Edit(**/src/**)", "Edit(**/build.gradle.kts)", "Edit(settings.gradle.kts)", "Edit(gradle/libs.versions.toml)", "Edit(**/gradle.lockfile)", "Edit(kotlin-js-store/**)",
       "Bash(./gradlew:*)", "Bash(factory review append:*)"
     ],
-    "deny": ["Edit(src/acceptanceTest/**)"]
+    "deny": ["Edit(**/src/acceptanceTest/**)"]
   },
   "hooks": {
     "Stop": [

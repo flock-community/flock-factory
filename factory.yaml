@@ -3,11 +3,11 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "7.0.1"
+x-version: "7.1.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
-  - { owner: flock, name: price-service }               # placeholder: replace with the pilot repo
+  - { owner: flock-community, name: storm-review }   # the first product built here
 
 secrets: [ANTHROPIC_API_KEY]
 
@@ -18,7 +18,7 @@ hooks:
     strict: true
 
 workerDefaults:
-  harness: { type: claude-code, model: claude-opus-5-5 }
+  harness: { type: claude-code, model: claude-fable-5-2 }
   runner: linux-docker
 
 # Downloaded skills, pinned. A local skill with the same name overrides one of these.

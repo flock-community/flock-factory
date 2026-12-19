@@ -2,8 +2,11 @@
   "permissions": {
     "deny": [
       "Edit(config/detekt/**)",
+      "Edit(**/detekt.yml)",
+      "Edit(**/byterails.dsl)",
+      "Edit(**/byterails.kts)",
       "Edit(src/test/kotlin/architecture/**)",
-      "Edit(src/main/resources/db/migration/**)",
+      "Edit(**/src/main/resources/db/migration/**)",
       "Edit(.github/**)",
       "Edit(.claude/**)"
     ]

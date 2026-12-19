@@ -1,5 +1,6 @@
 {
   "permissions": {
-    "allow": ["Edit(src/test/**)", "Bash(./gradlew:*)", "Bash(factory review append:*)"]
+    "allow": ["Edit(**/src/test/**)", "Edit(**/src/*Test/**)", "Bash(./gradlew:*)", "Bash(factory review append:*)"],
+    "deny": ["Edit(**/src/acceptanceTest/**)"]
   }
 }

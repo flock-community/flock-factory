@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.1.0 — 2026-12-19
+- Lesson: the first real product, storm-review, is a multi-module Kotlin Multiplatform build with a server, a desktop app and a web app. Read against it before any run, the tree would have rolled back every code change (write rules only allowed `src/` at the root), rejected every QA run (`./gradlew run` there starts a server that never returns, or a window), left module lock files and the web lock unwritable, and left Flock's own architecture rules (byterails, detekt) open to the workers they check. The owner asked for every worker on one model for now.
+- Change:
+  - Write rules reach a source folder in any module: the builder `**/src/**`, `**/build.gradle.kts`, `**/gradle.lockfile` and `kotlin-js-store/**`; the verifier `**/src/test/**` and `**/src/*Test/**`; neither may touch `**/src/acceptanceTest/**`. Acceptance tests and architecture tests stay at the root.
+  - The guard also protects `**/detekt.yml`, `**/byterails.dsl`, `**/byterails.kts` and migrations in any module.
+  - QA (1.3.0 → 1.4.0) starts what the change touches the way the project's AGENTS.md says, through `./gradlew`, never with a task that does not return; a rendered picture is evidence for a screen. Acceptance tests go through the public surface: HTTP, a command line or what a screen shows.
+  - The builder (1.2.0 → 1.3.0) keeps every lock file it changed.
+  - Every worker runs on `claude-fable-5-2`; the risk worker (1.4.0 → 1.4.1) lost its own model.
+  - `repositories` names storm-review in place of the placeholder.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates. No run has used this version yet.
+
 ## 7.0.1 — 2026-12-19
 - Lesson: a fifth rehearsal (5 runs, all done in one round; the ticket that got stuck on 6.1.0 was delivered because QA changed the older acceptance test itself, and the light review was reached three times) showed a handover that reported "wrote the pull request description" instead of writing it, handovers adding "nothing was committed or pushed", a handover repeating two parallel stages' outdated remarks about each other, and reviewers that read only `src/main` in a few seconds.
 - Change: `handover` says the summary is the description itself, says nothing about commits, and goes by the checks where parallel stages disagree. The reviewer (1.2.0 → 1.3.0) reads the whole diff, tests included, highest grades first, and names the files it read.
