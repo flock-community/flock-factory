@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.0.1 — 2026-12-19
+- Lesson: a fifth rehearsal (5 runs, all done in one round; the ticket that got stuck on 6.1.0 was delivered because QA changed the older acceptance test itself, and the light review was reached three times) showed a handover that reported "wrote the pull request description" instead of writing it, handovers adding "nothing was committed or pushed", a handover repeating two parallel stages' outdated remarks about each other, and reviewers that read only `src/main` in a few seconds.
+- Change: `handover` says the summary is the description itself, says nothing about commits, and goes by the checks where parallel stages disagree. The reviewer (1.2.0 → 1.3.0) reads the whole diff, tests included, highest grades first, and names the files it read.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates.
+
 ## 7.0.0 — 2026-12-19
 - Lesson: a fourth rehearsal (6 runs; a reviewer's blocking finding was raised, fixed and closed by its author for the first time) showed a ticket that changes behaviour an older acceptance test pins could not be delivered: QA may not touch the old test, the builder may not touch any acceptance test, and a failed build check went back to the builder only. The risk worker raised the diff's grade to 0.6 in every run, so the light review was never reached. The builder could not write the lock file doctor asks for. The handover signed the pull request "Generated with Claude Code" and called an edge condition a failed check. A reviewer's event broke on an apostrophe three times.
 - Change:
