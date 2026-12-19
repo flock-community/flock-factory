@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.1.0 — 2026-12-19
+- Lesson: nobody defined the `risk` tag, so a run's log said 0.4 without saying what 0.4 asks of a reader, and the review page had no groups to order the diff by. The risk worker's "one line: why, and the question" had no fixed place, so a reader of the log couldn't tell them apart.
+- Change:
+  - `x-tags` defines `risk` (skim below 0.3, read below 0.6, read carefully from 0.6), `assumption` and `confidence`; the runtime writes them to every run's log. 0.3 is also where the light review ends.
+  - The risk worker (1.2.0 → 1.3.0) puts the reason in the tag and the reader's question in the comment's body, one comment per hunk. `write-orf` (2.1.1 → 2.1.2): workers don't define the factory's tags.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates.
+
 ## 6.0.0 — 2026-12-19
 - Lesson: a third rehearsal (12 runs, all 10 delivery runs done) showed the foreman sending an approved ticket to the ticket stage twice; a risk worker that wrote no tag passing unnoticed; the foreman writing "not verified" because it has no shell, although the runtime's check had passed, and the handover then telling the person to run the check themselves; a reviewer marking a broken ADR as not blocking.
 - Change:
