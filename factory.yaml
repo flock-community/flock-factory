@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "4.0.0"
+x-version: "5.0.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -130,7 +130,7 @@ blueprint:
       x-review: true
       outputs: Logs as evidence, in the summary or in the ORF body; a blocking ORF issue with steps for every bug.
       x-check:
-        checks: [{ orf: no-open-blocking }]
+        checks: [{ orf: no-own-open-blocking }]
         onFail: build
       to:
         - stage: review-light

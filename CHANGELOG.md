@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.0 — 2026-12-18
+- Lesson: a second rehearsal (four runs) showed that a blocking finding from the reviewer could never close: `qa-run` checked everyone's open threads, and it comes before the reviewer's next turn, so both runs with a reviewer finding ended in escalation. QA and the verifier left probe tests behind that nobody could delete; one became a blocking finding, one broke `./gradlew check`. The risk worker gave verdicts under the reviewer's ids.
+- Change:
+  - `qa-run` checks `no-own-open-blocking`: only QA's own threads. `review-light` and `verify-findings` still check everyone's.
+  - QA (1.1.0 → 1.2.0) and the verifier (1.1.0 → 1.2.0) delete their probe files with `factory work rm`; QA never deletes an acceptance test from before the ticket.
+  - The risk worker (1.1.0 → 1.2.0) gives no verdict and opens no blocking threads. `write-orf` (2.1.0 → 2.1.1): a verdict only when the input asks for one, under your own worker name.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates.
+
 ## 4.0.0 — 2026-12-18
 - Lesson: in a rehearsal run on a sample Kotlin project the reviewer could not run its commands, wrote its blocking finding only in its last message, and `no-open-blocking` passed with nothing in the review. QA could likewise say "done" without having run the app.
 - Change: stages `qa-run`, `review-light` and `review-full` have `x-review: true` (Open Factory Profile, "Review stages"): the worker must leave a verdict in the review, and a `REJECT` needs an open blocking thread, or the stage starts again. Their stage prompts and `write-orf` (2.0.1 → 2.1.0) say how. A check, not a prompt, decides.

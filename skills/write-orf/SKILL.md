@@ -2,7 +2,7 @@
 name: write-orf
 description: How to record review results, risk grades and assumptions as Open Review Format events. Use whenever you comment on, grade or resolve anything in a diff.
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Write ORF
@@ -27,5 +27,5 @@ The runtime fills in who wrote the event and when; leave those fields out, in th
 - `blocking: true` only when the change must not merge without a fix. Address it with `to` (`coding-agent` for rework).
 - Tags: `risk`, `confidence`, `assumption` are core; namespace your own (`perf/…`). Values are 0–1, higher means more of the tag's name. On a comment: `"tags": [{ "id": "risk", "value": 0.4, "reason": "…" }]`, with `"body": ""` when the tag is all you have to say. On the whole diff: `{ "type": "tag", "target": "diff", "tag": { "id": "risk", "value": 0.4, "reason": "…" } }`.
 - A reply is a comment with `reply_to` set to the thread's `id`, and no anchor.
-- A review stage ends with a verdict, after its comments: `{ "type": "review", "review": { "id": "reviewer-r1", "verdict": "APPROVE", "body": "…" } }`. `REJECT` only with an open blocking thread of yours; `APPROVE` otherwise. A finding that is only in your last message is lost.
+- Only when your input asks for your review: end with a verdict, after your comments: `{ "type": "review", "review": { "id": "<your worker name>-r1", "verdict": "APPROVE", "body": "…" } }`. `REJECT` only with an open blocking thread of yours; `APPROVE` otherwise. A finding that is only in your last message is lost.
 - Your own open thread, once its fix holds: `{ "type": "status", "comment": "<id>", "status": "resolved" }`. Never resolve a blocking thread you didn't write. Reply instead.
