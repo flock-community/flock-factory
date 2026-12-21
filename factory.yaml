@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "10.0.0"
+x-version: "11.0.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -87,8 +87,9 @@ x-stacks:
           project=":${dir%%/src/*}"; project=$(echo "$project" | tr / :)
           tasks=$(echo "$plan" | sed -n "s/^\($project:compile[A-Za-z0-9]*Kotlin[A-Za-z0-9]*\) SKIPPED\$/\1/p" | grep -v Test)
           [ -n "$tasks" ] || { echo "no Kotlin compile task of $project in check"; exit 1; }
-          printf 'fun gateWarning(): Int {\n    val unused = 1\n    return 2\n}\n' > "$dir/GateWarning.kt"
-          out=$(./gradlew $tasks --continue 2>&1) && { echo "$project compiles with an unused variable planted in $dir: no warning fails the build"; exit 1; }
+          # A call to a deprecated function: always a warning. An unused variable is none by default.
+          printf '@Deprecated("gate")\nfun gateOld(): Int = 1\n\nfun gateWarning(): Int = gateOld()\n' > "$dir/GateWarning.kt"
+          out=$(./gradlew $tasks --continue 2>&1) && { echo "$project compiles with a call to a deprecated function planted in $dir: no warning fails the build"; exit 1; }
           echo "$out" | grep -qi 'Werror\|warnings found' || { echo "the compile failed, but not on the planted warning:"; echo "$out" | tail -20; exit 1; }
           echo "a compiler warning fails the build"
       - kind: architecture-test

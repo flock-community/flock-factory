@@ -18,11 +18,11 @@ A finding a checker could have raised is a reason to add the check, not to chang
 | Kind | The product's `./gradlew check` must | Shown by |
 |---|---|---|
 | lint | run detekt for every module with Kotlin sources, and fail on a finding | the tasks `check` would run, and a planted empty `catch` that fails it |
-| static-analysis | fail on a compiler warning | a planted unused variable that fails it |
+| static-analysis | fail on a compiler warning | a planted call to a deprecated function that fails it |
 | architecture-test | run at least one rule about dependencies: byterails' check or a test that uses Konsist | the tasks `check` would run, and the test sources |
 | coverage | write a coverage report (Kover, XML) | the tasks `check` would run |
 
-storm-review holds one of the four today, by the doctor's own run: detekt runs on one project of eight, no warning fails the build, and there is no coverage report. Closing that is a ticket in storm-review (tier 1), delivered by this factory. The planted violation goes into one project, so "fails the build" is shown for that project, and presence for all.
+storm-review held one of the four at first, by the doctor's own run. Closing the rest is tickets in storm-review (tier 1), delivered by this factory: SR-4 added the coverage report; SR-5 is detekt in every project and warnings that fail the build. The planted violation goes into one project, so "fails the build" is shown for that project, and presence for all.
 
 **b. Coverage of changed lines, as a check.** The `risk` stage gets an analyser at its front: code reads the coverage report and writes `untested` on every hunk. A hunk where no test ran half or more of its new production lines fails the stage before the grader starts, and the run goes back to `build` with those lines. The benchmark's tasks move to starting commits that have the report (the old commit plus the commit that adds it), or no trial could pass.
 

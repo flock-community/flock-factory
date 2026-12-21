@@ -1,5 +1,10 @@
 # Changelog
 
+## 11.0.0 — 2026-12-21
+- Lesson: the `static-analysis` requirement of 10.0.0 could never hold. It planted an unused variable, and Kotlin 2.4.21 gives no warning for one by default, so a build with `allWarningsAsErrors` compiled it and the doctor would have failed a product that does everything right. 10.0.0 said its passing side was unseen; it was wrong. A requirement counts as tested only when it has been seen to fail and to hold.
+- Change: the command plants a call to a deprecated function instead, and says so when it does not fail the build. A major version because a check changed. `ROADMAP.md` follows, and says where storm-review stands. No run changes. `factory.yaml` is under `humanOnly`; changed on the owner's standing instruction.
+- Eval: not run; nothing a run reads changed but the version. Tried by hand on storm-review's `core` at b9df7f0: the planted call compiles with a warning today, fails with `allWarningsAsErrors` ("warnings found and -Werror specified"), and an empty file compiles with it. The `coverage` requirement has now been seen to hold too: `factory doctor` passes it on storm-review since SR-4. The passing side of `lint` is still unseen until SR-5. `factory validate` loads the tree: 12 stages, 9 workers.
+
 ## 10.0.0 — 2026-12-21
 - Lesson: nothing said what a product's `./gradlew check` must contain, so nothing showed that storm-review's check lints one project of eight, lets every compiler warning through and writes no coverage report.
 - Change: `factory.yaml` gets `x-stacks` (profile section 12) with the stack `kotlin-gradle`, for a repository with a `gradlew`. Four requirements, each a command `factory doctor` runs in a throwaway worktree of the product: detekt is in `check` for every Kotlin project and a planted empty `catch` fails it; a planted unused variable fails the compile; `check` runs byterails or a test uses Konsist; `check` runs a Kover XML report task. A major version because a check is added; no run changes: blueprint, workers, skills and run checks are as in 9.1.5. `ROADMAP.md` says part 3a is in. `factory.yaml` is under `humanOnly`; the owner approved the roadmap this carries out.
