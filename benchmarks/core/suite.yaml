@@ -1,4 +1,4 @@
 name: core
-description: Past tickets of price-service, replayed from their starting commit. Success is decided by hidden tests.
+description: Past tickets of storm-review, replayed from their starting commit. Success is decided by hidden tests.
 stage: prepare
-tasks: [unknown-store]
+tasks: [sr-1c-real-output, sr-2-paths]

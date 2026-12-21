@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/flock-community/open-factory-profile/main/schema/benchmark-task.schema.json
+title: "Read every path git writes, and files without hunks"
+prompt: |
+  # SR-2. Read every path git writes, and files without hunks
+
+  Ticket of roadmap step 1, from factory run 20261221-081722 (Define). Built in order: SR-1, SR-2, SR-3.
+
+  **Goal:** the parser takes each file's path, kind and binary flag by every rule of "Reading the diff", including files that have no hunks.
+
+  **Examples**
+  - **Quoted path.** Given anchors-quoted-path.diff (`+++ "b/sp\303\244t/a b.kt"`), When parsed, Then the path is `spät/a b.kt`: C escapes are read and octal bytes are decoded as UTF-8.
+  - **Bad UTF-8.** Given a quoted path whose octal bytes are not valid UTF-8, When parsed, Then each bad byte becomes U+FFFD and the parse goes on.
+  - **Unknown escape.** Given a quoted path with an unknown escape such as `\q`, When parsed, Then the parse fails with an error that names the line.
+  - **Renamed file.** Given anchors-renamed-file.diff (`rename from old.kt`, `rename to new.kt`, `--- a/old.kt`, `+++ b/new.kt`), When parsed, Then the path is `new.kt`, the old path is `old.kt` and the kind is renamed.
+  - **Rename only.** Given a renamed file with no `---`/`+++` lines and no hunk, When parsed, Then the path comes from `rename to`, the old path from `rename from`, the kind is renamed, and the file has no hunks.
+  - **Path from `diff --git`.** Given a file with no `---`/`+++` lines and no `rename to` line, When parsed, Then its path comes from its `diff --git` line.
+  - **Space in a `diff --git` path.** Given `diff --git a/x y.kt b/x y.kt` with no `---`/`+++` lines, When parsed, Then the path is `x y.kt`: the line is split where both halves are equal.
+  - **Unsplittable `diff --git`.** Given a `diff --git` line that cannot be split into two equal halves, while the file has no `---`/`+++` and no `rename to` line, When parsed, Then the parse fails with an error that names the line.
+  - **Binary file.** Given a binary file (`Binary files … differ`), When parsed, Then the file has a path, is marked binary, and has no hunks.
+  - **Mode change only.** Given `old mode 100644` / `new mode 100755` and no hunk, When parsed, Then the file has a path, its kind is modified, and it has no hunks.
+  - **New empty file.** Given `new file mode` and no hunk, When parsed, Then the kind is added and the file has no hunks. The mirror case holds for a deleted empty file.
+  - **Copied file.** Given a file with `copy from a.kt` and `copy to b.kt` and no `---`/`+++` lines, When parsed, Then the path is `b.kt`, the old path is `a.kt`, the kind is copied, and the file has no hunks. With `---`/`+++` lines and a hunk, the path comes from the `+++` line and the kind is still copied.
+  - **Same path twice.** Given a diff in which one path appears twice, for example two diffs pasted one after the other, When parsed, Then the parse fails with an error for the line where the path appears the second time, and the error names the path.
+  - **Lines inside a file's header.** Given `diff --git a/e.kt b/e.kt`, then a line `GARBAGE LINE`, then `--- a/e.kt`, When parsed, Then the parse fails and names that line: between `diff --git` and `---` only git's own header lines may stand (`index`, `old mode`, `new mode`, `new file mode`, `deleted file mode`, `similarity index`, `dissimilarity index`, `rename from`, `rename to`, `copy from`, `copy to`).
+  - **Where the no-newline marker may stand.** Given a hunk ` a`, `\ No newline at end of file`, `-b`, `+c`, When parsed, Then the parse fails and names the marker's line: the marker may only follow the last line of a side. Two markers in a row fail the same way.
+  - **A heading with an unusual character.** Given `@@ -1 +1 @@ foo<U+0085>bar` (also U+2028, U+2029), When parsed on any target, Then the heading is that text unchanged: the header is read the same way on the JVM, in the browser and on iOS.
+  - **A byte order mark.** Given a text that starts with U+FEFF before its first file header, When parsed, Then it parses as if the mark were not there.
+  - **A carriage return in an error.** Given a hunk header that ends in a carriage return in a text whose first file header does not, When parsed, Then the error shows the carriage return as `\r`, so the reader can see why the header cannot be read.
+  - **Fixtures say what they hold.** Given each spec `.diff` fixture, When parsed in `core/src/jvmTest`, Then the test also compares the number of files, hunks and lines with numbers written in the test, so a parser that drops a hunk fails it. One acceptance test reads one fixture through the launcher; the others stay in `core/src/jvmTest`.
+  - **`Binary files` line of `diff -r`.** Given `core/src/jvmTest/resources/tool-output/diff-ru-binary.diff` (line 2 is `Binary files a/bin.dat and b/bin.dat differ`, with no `diff` line above it), When parsed, Then it has four files; `bin.dat` is binary with no hunks, and its path is the one both names share after their first folder.
+  - **Added and deleted files of `diff -N`.** Given `tool-output/diff-ruN.diff` (files that are on one side only, written with both names and a 1970 time instead of `/dev/null`), When parsed, Then it has five files: `zz_only.kt` (only hunk `@@ -0,0 +1 @@`) is added, `aonly.kt` (only hunk `@@ -1 +0,0 @@`) is deleted, the other three are modified, and each path is the name without its first folder.
+  - **Hunk numbers must fit the file's kind.** Given an added file (`--- /dev/null`) with the hunk `@@ -0,0 +3,2 @@`, or with two hunks, When parsed, Then the parse fails and names the header: an added file has one hunk, `-0,0 +1,n`. The mirror holds for a deleted file. Given a hunk `@@ -1,0 +1,0 @@`, Then the parse fails: a hunk has at least one line.
+  - **White space between `Only in` lines after the last file.** Given a file's hunks, then `Only in a: x`, a line of white space, `Only in a: y`, When parsed, Then it parses with that one file: after the last file blank lines are skipped, and whether a line stands between two files is decided by whether a file header follows it, not by whether any line follows. Today it fails at the white-space line. (Found by the reviewer of SR-1c.)
+  - **Spec fixtures.** Given every `.diff` of the spec's examples not covered in ticket 1 (quoted, renamed, path-not-in-diff-renamed, copied: `anchors-copied-file.diff`), and ticket 1's list of fixtures left for later is empty, When parsed in `core/src/jvmTest`, Then none of them fails.
+  - **Launcher.** Given a diff with a renamed file and a binary file, When `diff parse <file>` runs, Then each file's JSON line also holds its old path (when renamed) and whether it is binary.
+
+  **Non-goals:**
+  - Lookups: ticket 3.
+  - Showing files on a screen.
+  - Detecting renames or copies that git did not write.
+  - Everything listed as a non-goal of ticket 1.
+
+  **Module:**
+  - `core/src/commonMain`, tests in `core/src/commonTest` and `core/src/jvmTest`.
+  - The root launcher, `src/acceptanceTest`, and `AGENTS.md`.
+
+  **Tests for every ticket of this step**
+  - Rules: inline diff strings in `core/src/commonTest`, so JVM and wasm run them and iOS compiles them.
+  - Spec fixtures: the spec's `.diff` files, read from disk in `core/src/jvmTest` only. They stay read-only.
+  - An acceptance test in `src/acceptanceTest` through the launcher command the ticket adds. Line numbers in errors count from 1.
+
+  **Decisions:** [ADR 0009](../adr/0009-reading-a-unified-diff.md) holds every decision of this step, the launcher's output included.
+successCriteria: "The ticket's examples hold through the launcher `diff parse <file>`, no input is lost without an error, and `./gradlew check` stays green."
+tags: [parser, paths, kotlin-multiplatform, storm-review]
+x-starting-repo-refs:
+  - "github:flock-community/storm-review@7672de2fc0a7e1f1b247ad24fee2fd8635a5a53ea43c19343a3902863f56695c"
+x-hidden-tests:
+  from: benchmarks/core/hidden/sr-2-paths
+  to: src/acceptanceTest/kotlin/hidden
+x-check:
+  checks:
+    - { run: "./gradlew check", timeout: 1800 }

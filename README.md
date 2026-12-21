@@ -29,8 +29,8 @@ Every change is a pull request with a version bump (see the profile, §7) and a 
 
 ## Before the first run
 
-- Replace the placeholder product repo `flock/price-service` in `factory.yaml` with the pilot repo.
-- Replace the benchmark task with real past tickets of that repo, pinned to real commits.
+- Name the product repository in `factory.yaml` (`repositories`).
+- Give the benchmark suite real past tickets of that repository, pinned to real commits, with hidden tests. `benchmarks/core` holds two of storm-review.
 
 ## License
 

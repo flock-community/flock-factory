@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/flock-community/open-factory-profile/main/schema/benchmark-task.schema.json
+title: "Real tool output parses: Only in lines, an empty line before a plain file, a hunk before any file"
+prompt: |
+  # SR-1c. Real tool output parses: `Only in` lines, an empty line before a plain file, a hunk before any file
+
+  Second rework of SR-1, found by a person's review of the SR-1b pull request. Built on branch
+  `factory/20261221-082446`, before it merges. The decisions are in
+  [ADR 0009](../adr/0009-reading-a-unified-diff.md), paragraph "Text that is not part of the diff",
+  which a person changed on this branch for this ticket.
+
+  **Goal:** what `diff` and `git` really write is read as the ADR says, and a hunk that stands before any file is not dropped.
+
+  The files under `core/src/jvmTest/resources/tool-output/` are real output of GNU `diff` and `git`, put there by a person. They are fixtures: read them from tests, never edit them.
+
+  **Examples**
+  - **`Only in` after the last file.** Given `--- a/e.kt`, `+++ b/e.kt`, `@@ -1 +1 @@`, `-a`, `+b`, `Only in a: x`, When parsed, Then it parses with one file, `e.kt`. Today it fails at line 6. SR-1 parsed it.
+  - **`Only in` around a signature.** Given a file's hunks, then `Only in a: x`, then `-- `, `2.43.0`, When parsed, Then it parses. Today it fails.
+  - **`Only in` before the first file and between files** keep parsing, as today.
+  - **Real `diff -ru`.** Given `tool-output/diff-ru.diff` (it starts and ends with an `Only in` line), When parsed, Then it has three files: `m.kt` with two hunks, `nn.kt`, `sub/s.kt`. Today it fails at line 33.
+  - **An empty line before a plain file.** Given `--- a/e.kt`, `+++ b/e.kt`, `@@ -1 +1 @@`, `-a`, `+b`, an empty line, `--- a/f.kt`, `+++ b/f.kt`, `@@ -1 +1 @@`, `-c`, `+d`, When parsed, Then it has two files, `e.kt` and `f.kt`. The same with two empty lines. Today it fails at line 6 ("counts only 1 old lines"), because the `---` line is taken for a removed line.
+  - **A hunk before any file.** Given `@@ -1 +1 @@`, `-secret`, `+x`, then a whole file `f.kt`, When parsed, Then the parse fails, names line 1 and says a hunk needs a file header before it. Today it returns `f.kt` only.
+  - **A lost `+++` line.** Given `--- a/e.kt`, `@@ -1 +1 @@`, `-a`, `+b`, then a whole file `f.kt`, When parsed, Then the parse fails and names line 2. Today it returns `f.kt` only.
+  - **Text before the first file still parses.** Given a commit message whose lines start with `-`, `+`, a space or `@@ wip`, followed by a file, When parsed, Then it parses: only a full hunk header (`@@ -a,b +c,d @@`, counts optional) fails there.
+  - **A `diff` command line without a file.** Given a file's hunks and then a line `diff -ru a/x b/x` with no `---`/`+++` pair under it, When parsed, Then the parse fails and names that line. (It does today; no test pins it.)
+  - **Real output that parses today keeps parsing**, each read from `tool-output/`:
+    - `diff-u.diff` and `diff-u-crlf.diff`: one file;
+    - `git-diff.diff` and `git-diff-crlf.diff`: three files;
+    - `format-patch-1.diff` and `log-p-1.diff`: one file;
+    - `show.diff`: three files.
+  - **Real series still fail.** `format-patch-2.diff` fails at line 55 and `log-p-2.diff` at line 15, both saying that only one diff can be read.
+  - **Every earlier example of SR-1 and SR-1b still holds**, except the one this ticket changes: `Only in` after the last file.
+  - **Launcher.** Given `tool-output/diff-ru.diff`, When `./gradlew :run --args="diff parse <file>"` runs, Then it prints three JSON lines and exits 0.
+
+  **Non-goals:** everything SR-2 and SR-3 cover. That includes `tool-output/diff-ru-binary.diff` and `tool-output/diff-ruN.diff` (a `Binary files … differ` line, and added or deleted files that `diff -N` writes without `/dev/null`), which are SR-2. Also: reading a series of patches; the wording of other error messages; which line an error names when a bare `-- ` line stands directly under the hunks.
+
+  **Module:** `core/src/commonMain` and its tests in `core/src/commonTest` (inline strings); the `tool-output` files are read in `core/src/jvmTest`; one acceptance test for the launcher example in `src/acceptanceTest`. `AGENTS.md`, the ADR and the `tool-output` files are already on this branch, written by a person: do not change them.
+successCriteria: "The hidden tests of the ticket's examples pass through the launcher `diff parse <file>`, and `./gradlew check` stays green."
+tags: [parser, rework, kotlin-multiplatform, storm-review]
+x-starting-repo-refs:
+  - "github:flock-community/storm-review@98be0b0f4d9f7fcfc8894f396180e845a2d7f442016b36f9445c6c50a7e7fe69"
+x-hidden-tests:
+  from: benchmarks/core/hidden/sr-1c-real-output
+  to: src/acceptanceTest/kotlin/hidden
+x-check:
+  checks:
+    - { run: "./gradlew check", timeout: 1800 }
