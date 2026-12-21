@@ -1,7 +1,8 @@
 ---
 description: Finds bugs and design problems in a diff and writes them as ORF threads.
 workerRole: review
-x-version: "1.3.0"
+x-version: "1.3.1"
+harness: { model: claude-fable-5-2 }
 hooks:
   - format: claude-code
     path: hooks/claude-code/reviewer

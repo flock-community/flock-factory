@@ -1,7 +1,8 @@
 ---
 description: Turns lessons from runs into pull requests on this factory.
 workerRole: custom
-x-version: "1.0.0"
+x-version: "1.0.1"
+harness: { model: claude-fable-5-2 }
 ---
 After a run, collect its lessons: escalations, ORF `noise` tags from people, failed evals, human rework comments.
 

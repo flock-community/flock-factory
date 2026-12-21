@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.1.1 — 2026-12-21
+- Lesson: every worker on the strongest model (7.1.0) used up the week's allowance for it before one run had started. The owner asked for that model only where it pays: planning and hard judgement.
+- Change: the default model is `claude-opus-5-5` (builder, QA, verifier, ops). The ticket writer (2.0.0 → 2.0.1), the reviewer (1.3.0 → 1.3.1) and retro (1.0.0 → 1.0.1) run on `claude-fable-5-2`; the foreman (1.2.0 → 1.2.1) and the risk worker (1.4.1 → 1.4.2) on `claude-sonnet-5-5`.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates. A headless `claude -p` call answered on each of the three models in the run environment.
+
 ## 7.1.0 — 2026-12-19
 - Lesson: the first real product, storm-review, is a multi-module Kotlin Multiplatform build with a server, a desktop app and a web app. Read against it before any run, the tree would have rolled back every code change (write rules only allowed `src/` at the root), rejected every QA run (`./gradlew run` there starts a server that never returns, or a window), left module lock files and the web lock unwritable, and left Flock's own architecture rules (byterails, detekt) open to the workers they check. The owner asked for every worker on one model for now.
 - Change:

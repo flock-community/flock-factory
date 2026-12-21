@@ -1,7 +1,8 @@
 ---
 description: Grades every hunk by how carefully a person must read it.
 workerRole: review
-x-version: "1.4.1"
+x-version: "1.4.2"
+harness: { model: claude-sonnet-5-5 }
 hooks:
   - format: claude-code
     path: hooks/claude-code/risk
