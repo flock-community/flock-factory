@@ -5,6 +5,6 @@ triggers:
   - provider: github
     event: pull_request_merged
     filter:
-      repos: [flock/price-service]
+      repos: [flock-community/storm-review]
 ---
 Run the retro for the run behind this pull request and propose factory changes.
