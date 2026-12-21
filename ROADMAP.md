@@ -13,7 +13,7 @@ The rule between 3 and 4: **no reviewer's prompt, review stage or new reviewer c
 
 A finding a checker could have raised is a reason to add the check, not to change a reviewer. Three parts, each a version of its own, in this order.
 
-**a. What a Kotlin product's check must contain** (`x-stacks`, read by `factory doctor`; no model). Stack `kotlin-gradle`, for a repository with a `gradlew`:
+**a. What a Kotlin product's check must contain** (`x-stacks`, read by `factory doctor`; no model). In `factory.yaml` since 10.0.0. Stack `kotlin-gradle`, for a repository with a `gradlew`:
 
 | Kind | The product's `./gradlew check` must | Shown by |
 |---|---|---|
@@ -22,7 +22,7 @@ A finding a checker could have raised is a reason to add the check, not to chang
 | architecture-test | run at least one rule about dependencies: byterails' check or a test that uses Konsist | the tasks `check` would run, and the test sources |
 | coverage | write a coverage report (Kover, XML) | the tasks `check` would run |
 
-storm-review holds one of the four today: detekt runs on one module of eight, no warning fails the build, and there is no coverage report. Closing that is a ticket in storm-review (tier 1), delivered by this factory.
+storm-review holds one of the four today, by the doctor's own run: detekt runs on one project of eight, no warning fails the build, and there is no coverage report. Closing that is a ticket in storm-review (tier 1), delivered by this factory. The planted violation goes into one project, so "fails the build" is shown for that project, and presence for all.
 
 **b. Coverage of changed lines, as a check.** The `risk` stage gets an analyser at its front: code reads the coverage report and writes `untested` on every hunk. A hunk where no test ran half or more of its new production lines fails the stage before the grader starts, and the run goes back to `build` with those lines. The benchmark's tasks move to starting commits that have the report (the old commit plus the commit that adds it), or no trial could pass.
 

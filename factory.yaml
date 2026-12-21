@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "9.1.5"
+x-version: "10.0.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -51,6 +51,64 @@ x-skill-sources:
 # (profile, section 9). The runtime loads the accepted ones; a worker never does.
 x-addons:
   path: factory
+
+# What the check of a product on a stack must contain (profile, section 12). `factory doctor` runs each
+# command in a throwaway worktree of the product's HEAD; exit 0 means the requirement holds.
+x-stacks:
+  kotlin-gradle:
+    when: "gradlew"
+    gate:
+      - kind: lint
+        name: detekt is in check for every Kotlin project and fails on a finding
+        timeout: 900
+        run: |
+          set -u
+          plan=$(./gradlew check --dry-run -q 2>&1) || { echo "$plan" | tail -20; exit 1; }
+          kotlin=$(echo "$plan" | sed -n 's/^\(.*\):compile[A-Za-z0-9]*Kotlin[A-Za-z0-9]* SKIPPED$/\1/p' | sort -u)
+          linted=$(echo "$plan" | sed -n 's/^\(.*\):detekt[A-Za-z0-9]* SKIPPED$/\1/p' | sort -u)
+          missing=""
+          for p in $kotlin; do echo "$linted" | grep -qx -- "$p" || missing="$missing ${p:-:}"; done
+          # The root project's path is empty, which the loop above drops.
+          if echo "$plan" | grep -q '^:compile[A-Za-z0-9]*Kotlin[A-Za-z0-9]* SKIPPED$' && ! echo "$plan" | grep -q '^:detekt[A-Za-z0-9]* SKIPPED$'; then missing="$missing :(root)"; fi
+          [ -z "$missing" ] || { echo "check runs no detekt task for:$missing"; exit 1; }
+          # A planted finding must fail a detekt task.
+          dir=$(git ls-files '*.kt' | grep -E '/src/(main|commonMain)/kotlin/' | head -1 | xargs dirname)
+          printf 'fun gateCanary() {\n    try {\n    } catch (e: IllegalStateException) {\n    }\n}\n' > "$dir/GateCanary.kt"
+          out=$(./gradlew detekt --continue 2>&1) && { echo "detekt passed with an empty catch block planted in $dir"; exit 1; }
+          echo "$out" | grep -q 'EmptyCatchBlock' || { echo "detekt failed, but not on the planted empty catch block:"; echo "$out" | tail -20; exit 1; }
+          echo "detekt is in check for every Kotlin project and fails on a finding"
+      - kind: static-analysis
+        name: a compiler warning fails the build
+        timeout: 1800
+        run: |
+          set -u
+          plan=$(./gradlew check --dry-run -q 2>&1) || { echo "$plan" | tail -20; exit 1; }
+          dir=$(git ls-files '*.kt' | grep -E '/src/(main|commonMain)/kotlin/' | head -1 | xargs dirname)
+          project=":${dir%%/src/*}"; project=$(echo "$project" | tr / :)
+          tasks=$(echo "$plan" | sed -n "s/^\($project:compile[A-Za-z0-9]*Kotlin[A-Za-z0-9]*\) SKIPPED\$/\1/p" | grep -v Test)
+          [ -n "$tasks" ] || { echo "no Kotlin compile task of $project in check"; exit 1; }
+          printf 'fun gateWarning(): Int {\n    val unused = 1\n    return 2\n}\n' > "$dir/GateWarning.kt"
+          out=$(./gradlew $tasks --continue 2>&1) && { echo "$project compiles with an unused variable planted in $dir: no warning fails the build"; exit 1; }
+          echo "$out" | grep -qi 'Werror\|warnings found' || { echo "the compile failed, but not on the planted warning:"; echo "$out" | tail -20; exit 1; }
+          echo "a compiler warning fails the build"
+      - kind: architecture-test
+        name: check runs a rule about what may depend on what
+        timeout: 600
+        run: |
+          set -u
+          plan=$(./gradlew check --dry-run -q 2>&1) || { echo "$plan" | tail -20; exit 1; }
+          if echo "$plan" | grep -q ':byterailsCheck SKIPPED$'; then echo "check runs byterails"; exit 0; fi
+          f=$(git grep -l 'import com.lemonappdev.konsist' -- '*.kt' | head -1)
+          [ -n "$f" ] || { echo "check runs no byterailsCheck task and no test uses Konsist"; exit 1; }
+          echo "a test uses Konsist: $f"
+      - kind: coverage
+        name: check writes a coverage report
+        timeout: 600
+        run: |
+          set -u
+          plan=$(./gradlew check --dry-run -q 2>&1) || { echo "$plan" | tail -20; exit 1; }
+          echo "$plan" | grep -q ':koverXmlReport[A-Za-z0-9]* SKIPPED$' || { echo "check runs no koverXmlReport task"; exit 1; }
+          echo "check writes a Kover XML report"
 
 # ORF tags of this factory. The runtime writes them to every run's log, so a value means the same in every run.
 x-tags:
