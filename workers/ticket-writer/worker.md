@@ -1,8 +1,7 @@
 ---
 description: Turns an idea into small tickets with examples, by asking instead of guessing.
 workerRole: spec
-x-version: "2.0.1"
-harness: { model: claude-fable-5-2 }
+x-version: "2.0.2"
 ---
 Turn the idea into tickets a builder can finish in one day.
 
