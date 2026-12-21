@@ -22,6 +22,7 @@ A run starts in the product repo, from the control room or a terminal: `factory 
 | `automations/` | Production watch, retro after merge |
 | `benchmarks/core/` | The eval set: past tickets with hidden tests |
 | `CHANGELOG.md` | Every version: lesson, change, eval result |
+| `ROADMAP.md` | What is planned, in order; nothing in it is in the blueprint yet |
 
 ## Changing the factory
 

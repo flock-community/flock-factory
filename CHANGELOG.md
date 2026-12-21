@@ -1,5 +1,10 @@
 # Changelog
 
+## 9.1.4 — 2026-12-21
+- Lesson: the plan for the review side existed only in conversation. Checked against the SR-2 and SR-2b runs: the per-hunk grades reach the reviewer as a list and one prompt line, and it read the diff folder by folder; threads closed in earlier rounds reach the pull request as a count only, and the handover of SR-2b left out the bug QA had found; no reviewer session loaded the pinned `engineering/code-review` skill.
+- Change: new `ROADMAP.md`, approved by the owner as text: tools first (isolation, hook `strict`), then the eval, then diff analysis before review with delegation per hunk. Design only: no worker, skill, stage or check changed, and the step enters the blueprint only when the eval shows `sr-2-paths` passing more often and `sr-1c-real-output` no less often. The design is in flock-factory-tools `DESIGN.md` section 9 and open-factory-profile `proposals/hunk-delegation.md`. `README.md` lists the file.
+- Eval: not run; the eval command is being built. `factory validate` (tools d3475b2) loads the tree: 12 stages, 9 workers.
+
 ## 9.1.3 — 2026-12-21
 - Lesson: an audit of the tools against the specs found that this tree declared things no run used. It named the secret `ANTHROPIC_API_KEY`, while every worker so far signed in through Claude Code's own login in the driving environment; the doctor's new secrets item failed on it. The retro automation still filtered on the placeholder product `flock/price-service`.
 - Change: `factory.yaml` no longer names `ANTHROPIC_API_KEY`; `workerDefaults.harness.auth` is `{ source: environment }`, which is what happens. `automations/retro-after-merge` filters on `flock-community/storm-review`. Both are paths the owner's standing instruction covers (`factory.yaml` is under `humanOnly`). No worker, skill, stage or check changed.
