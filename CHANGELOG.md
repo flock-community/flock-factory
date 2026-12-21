@@ -1,5 +1,10 @@
 # Changelog
 
+## 9.0.2 — 2026-12-21
+- Lesson: the first two real runs produced lessons of three kinds (about the product, about its stack, about how workers work), and nothing said which of them belongs in this repo. The owner decided the rule and asked for this entry.
+- Change: `CLAUDE.md` says where a lesson goes, next to "prefer a check over prose": the product repository by default (a check, else an ADR or `AGENTS.md`), a skill loaded per stack for a stack or library, this repo for worker behaviour (a check, else a prompt or a permission). Moving a lesson up is a proposal a person or the eval accepts; no worker writes here. The same rule is in the Open Factory Profile under Learning. No worker, skill or blueprint changed.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). `factory validate` loads the tree.
+
 ## 9.0.1 — 2026-12-21
 - Lesson: in the second real run (storm-review, SR-1b) the grading worker was refused one `git diff` with `-U0`, wrote no grade, and reported that the shell had refused its `factory review append` calls; its transcript shows it never made one. `everyHunk` failed the stage and the second start graded every hunk in 14 seconds. The same `git diff` refusal was in the first run.
 - Change: the `risk` and `reviewer` hooks allow `git diff`, `git log` and `git show`. A path under `humanOnly`, changed on the owner's instruction to improve the factory from these runs.
