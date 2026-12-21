@@ -1,5 +1,10 @@
 # Changelog
 
+## 9.0.1 — 2026-12-21
+- Lesson: in the second real run (storm-review, SR-1b) the grading worker was refused one `git diff` with `-U0`, wrote no grade, and reported that the shell had refused its `factory review append` calls; its transcript shows it never made one. `everyHunk` failed the stage and the second start graded every hunk in 14 seconds. The same `git diff` refusal was in the first run.
+- Change: the `risk` and `reviewer` hooks allow `git diff`, `git log` and `git show`. A path under `humanOnly`, changed on the owner's instruction to improve the factory from these runs.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). `factory validate` loads the tree.
+
 ## 9.0.0 — 2026-12-21
 - Lesson: the first real run on a product (storm-review, ticket SR-1: 23 minutes, 318 turns, 9.45 USD, three build rounds, a pull request). About 60% of the cost was rework, and both rework loops started from something the builder had written down itself as an assumption that relaxed a decision of the ADR. QA saw the second bug a round early and filed it as not blocking. The grading worker left one hunk without a grade and `hasTag` passed. Workers were refused 22 times, 15 of them for scratch files; the last QA run gave up on its own inputs after them. No worker could write `AGENTS.md`, which the ticket asked for, nor keep a regression test for a bug QA found. A verifier started with nothing to verify. The Define run before it left its tickets and ADR proposals only in the run's result, with four points "not settled" after the gate. A person's review of the pull request then found a silent loss of input the reviewer had only mentioned under "what to look at". The owner asked for the whole factory to be improved from this run, which is why paths under `humanOnly` change here.
 - Change:
