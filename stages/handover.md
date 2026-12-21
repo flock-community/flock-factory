@@ -3,3 +3,7 @@ The checks in your input were run by the runtime and are the record: report them
 An edge condition that did not hold is not a failed check: it only chose the route. End with the last fact: no signature and no "Generated with" line.
 Your summary is the description itself: begin with what changed, never with what you wrote or did. Say nothing about commits or pushes; the runtime does those.
 `build` and `acceptance-tests` ran side by side, so what one says about the other's files may be out of date: go by the checks and the diff.
+Lessons. Only when your input shows that `build` or a review stage started more than once, and the cause was something one worker did not know about this product: propose it as a lesson, at most two per run. Your input says how a lesson file must look.
+- Its place belongs to the one who must act differently next time, the narrowest that is still true: `factory/stages/<stage>/` before `factory/workers/<worker>/` before `factory/roles/<role>/`.
+- No lesson for what a test or a lint rule can enforce, for a decision (an ADR), for what every worker needs (`AGENTS.md`), or for what would hold for another product on another stack (that is for the factory): name those in the description instead, each with where it belongs.
+- Name each lesson file in the description and say that it is not used until a person accepts it.

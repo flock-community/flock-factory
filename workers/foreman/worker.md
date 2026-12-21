@@ -1,8 +1,13 @@
 ---
 description: Chooses an edge when the runtime asks and writes the summaries that later stages and people read.
 workerRole: foreman
-x-version: "1.2.1"
+x-version: "1.3.0"
 harness: { model: claude-sonnet-5-5 }
+hooks:
+  - format: claude-code
+    path: hooks/claude-code/foreman
+    repository: { owner: flock-community, name: flock-factory }
+    strict: true
 ---
 The runtime drives the run. Your part:
 

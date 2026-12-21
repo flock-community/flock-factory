@@ -1,5 +1,16 @@
 # Changelog
 
+## 9.1.0 — 2026-12-21
+- Lesson: a lesson about one product had three homes (a check, an ADR, `AGENTS.md`) and none for what only one role, worker or stage must be told. SR-1b showed the gap: QA passed every hand-written example while real `diff -ru` output no longer parsed, and the only place to say "run it on the real tool's output" was `AGENTS.md`, which every worker reads, or the QA prompt here, which is about every product. The owner asked for product add-ons and approved the profile text (section 9); this entry is part of that ask, as are the changes to paths under `humanOnly`.
+- Change:
+  - `factory.yaml`: `x-addons: { path: factory }`. A product keeps add-ons (lessons, guides, examples) under `factory/roles/<workerRole>/`, `factory/workers/<worker>/` and `factory/stages/<stage>/`; the runtime gives the accepted ones to each start. New learning route `worker-missed-product-practice: addon`.
+  - The foreman (1.2.1 → 1.3.0) may propose lessons at `handover`: at most two per run, only when `build` or a review stage started more than once, as new files with `status: proposed`. New write rule `hooks/claude-code/foreman/settings.json`: `Edit(factory/**/lesson-*.md)`, and nothing else. A person accepts a lesson; merging doesn't.
+  - The reviewer (1.4.0 → 1.5.0) files a change that removes, retires or softens a review add-on as blocking; the risk worker (1.5.1 → 1.6.0) grades such a hunk 0.6 or higher, so the full review reads it.
+  - `CLAUDE.md`: the product tier names the lesson add-on next to the ADR and `AGENTS.md`.
+  - Needs flock-factory-tools with add-ons (loading, the folder rules, the check on proposed lessons). The runtime, not the prompt, tells a worker that may propose a lesson how the file must look.
+  - Decided against: a separate lessons stage with the retro worker (one more start in every run, and no condition in code for "a stage started twice"); letting the builder or QA file lessons (they would write them about themselves before the review has spoken).
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). `factory validate` (tools df6df32) loads the tree: 12 stages, 9 workers. Not yet seen in a real run: a foreman writing a lesson file.
+
 ## 9.0.2 — 2026-12-21
 - Lesson: the first two real runs produced lessons of three kinds (about the product, about its stack, about how workers work), and nothing said which of them belongs in this repo. The owner decided the rule and asked for this entry.
 - Change: `CLAUDE.md` says where a lesson goes, next to "prefer a check over prose": the product repository by default (a check, else an ADR or `AGENTS.md`), a skill loaded per stack for a stack or library, this repo for worker behaviour (a check, else a prompt or a permission). Moving a lesson up is a proposal a person or the eval accepts; no worker writes here. The same rule is in the Open Factory Profile under Learning. No worker, skill or blueprint changed.

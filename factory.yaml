@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "9.0.2"
+x-version: "9.1.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -48,6 +48,11 @@ x-skill-sources:
     include: [kotlin-backend-jpa-entity-mapping]
     into: worker:builder
 
+# Product add-ons: text a product adds to this factory's prompts, kept in the product's own repository
+# (profile, section 9). The runtime loads the accepted ones; a worker never does.
+x-addons:
+  path: factory
+
 # ORF tags of this factory. The runtime writes them to every run's log, so a value means the same in every run.
 x-tags:
   - id: risk
@@ -71,6 +76,7 @@ x-learning:
     escaped-bug: failing-test-then-fix
     misread-domain-word: glossary
     broken-convention: agents-md
+    worker-missed-product-practice: addon
     skill-missed-step: skill
     agent-misbehaved: worker-prompt
     unclear-ticket: ticket-template
