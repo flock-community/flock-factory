@@ -53,7 +53,8 @@ prompt: |
 successCriteria: "The ticket's examples hold through the launcher `diff parse <file>`, no input is lost without an error, and `./gradlew check` stays green."
 tags: [parser, paths, kotlin-multiplatform, storm-review]
 x-starting-repo-refs:
-  - "github:flock-community/storm-review@7672de2fc0a7e1f1b247ad24fee2fd8635a5a53ea43c19343a3902863f56695c"
+  # Branch benchmark/sr-2-paths: the commit the ticket was built from (7672de2), plus the coverage report.
+  - "github:flock-community/storm-review@e4f422f0b594c72c376794ca2e158f3eb7e46b0d490fb092856e095239ae6f4e"
 x-hidden-tests:
   from: benchmarks/core/hidden/sr-2-paths
   to: src/acceptanceTest/kotlin/hidden

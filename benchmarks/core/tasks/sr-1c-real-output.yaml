@@ -37,7 +37,8 @@ prompt: |
 successCriteria: "The hidden tests of the ticket's examples pass through the launcher `diff parse <file>`, and `./gradlew check` stays green."
 tags: [parser, rework, kotlin-multiplatform, storm-review]
 x-starting-repo-refs:
-  - "github:flock-community/storm-review@98be0b0f4d9f7fcfc8894f396180e845a2d7f442016b36f9445c6c50a7e7fe69"
+  # Branch benchmark/sr-1c-real-output: the commit the ticket was built from (98be0b0), plus the coverage report.
+  - "github:flock-community/storm-review@9b72bec489fd290c5d6d895dfd37780b55efe875f1ca92294fa8ec1978388250"
 x-hidden-tests:
   from: benchmarks/core/hidden/sr-1c-real-output
   to: src/acceptanceTest/kotlin/hidden

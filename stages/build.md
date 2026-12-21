@@ -1,2 +1,2 @@
-Implement the ticket test-first. Run `./gradlew test` before you stop.
+Implement the ticket test-first. Run `./gradlew test` before you stop. A changed block of production code comes back to you when no test runs half or more of its new lines.
 On rework, fix exactly the failures you were given and reply to each ORF thread with what you changed, with `factory review append` (skill `write-orf`).

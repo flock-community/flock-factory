@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "11.0.0"
+x-version: "12.0.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -111,6 +111,14 @@ x-stacks:
           echo "$plan" | grep -q ':koverXmlReport[A-Za-z0-9]* SKIPPED$' || { echo "check runs no koverXmlReport task"; exit 1; }
           echo "check writes a Kover XML report"
 
+# Facts about every changed hunk, written by code before a stage's worker starts (profile, section 13).
+x-analysers:
+  - id: coverage
+    # stdin holds the hunks and stdout the answer, so Gradle may touch neither.
+    run: "./gradlew koverXmlReport </dev/null >&2 && factory analyse coverage --jacoco build/reports/kover/report.xml"
+    tags: [untested]
+    timeout: 1800
+
 # ORF tags of this factory. The runtime writes them to every run's log, so a value means the same in every run.
 x-tags:
   - id: risk
@@ -213,6 +221,12 @@ blueprint:
       worker: risk
       prompt: { file: stages/risk.md }
       outputs: A risk tag per hunk and one on the diff, in ORF.
+      # Half or more of a hunk's new production lines run by no test: back to the builder, before a model grades.
+      x-analyse:
+        analysers: [coverage]
+        require:
+          checks: [{ orf: { tagBelow: { id: untested, value: 0.5 } } }]
+          onFail: build
       x-check:
         checks: [{ orf: { everyHunk: risk } }]
       to:

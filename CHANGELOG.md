@@ -1,5 +1,10 @@
 # Changelog
 
+## 12.0.0 — 2026-12-21
+- Lesson: nothing in a run asked whether the changed lines are tested. Every run graded and reviewed code without knowing it.
+- Change: part 3b of `ROADMAP.md`. New analyser `coverage` (`x-analysers`, profile section 13): it writes the product's Kover report and has `factory analyse coverage` tag every hunk `untested`. The `risk` stage runs it first and goes back to `build` when no test ran half or more of a hunk's new production lines, before the grader starts (`x-analyse.require`). The builder's stage prompt says so in one sentence. The benchmark's tasks start from the branches `benchmark/<task>` in storm-review: the old starting commits plus SR-4's coverage report, without which no trial could pass. Needs flock-factory-tools c7c69ae. `factory.yaml` and `benchmarks/**` are under `humanOnly`; the owner approved the roadmap this carries out.
+- Eval: not run yet; this version stays off `main` until it has. The earlier report (9.1.4) is no baseline for it, as the tasks start elsewhere: 11.0.0 runs again next to it. Tried by hand on storm-review at bb8f655 with one tested and one untested function: the first got 0, the second 1.0 ("no test ran lines 4-5"). Both starting commits pass `./gradlew check`. `factory validate` loads the tree: 12 stages, 9 workers.
+
 ## 11.0.0 — 2026-12-21
 - Lesson: the `static-analysis` requirement of 10.0.0 could never hold. It planted an unused variable, and Kotlin 2.4.21 gives no warning for one by default, so a build with `allWarningsAsErrors` compiled it and the doctor would have failed a product that does everything right. 10.0.0 said its passing side was unseen; it was wrong. A requirement counts as tested only when it has been seen to fail and to hold.
 - Change: the command plants a call to a deprecated function instead, and says so when it does not fail the build. A major version because a check changed. `ROADMAP.md` follows, and says where storm-review stands. No run changes. `factory.yaml` is under `humanOnly`; changed on the owner's standing instruction.
