@@ -2,22 +2,52 @@
 
 What is planned for this factory, in order. Nothing here is in the blueprint until a `CHANGELOG.md` entry says so.
 
-1. **Tools first.** Worker isolation and hook `strict` (flock-factory-tools `DESIGN.md`, section 8).
-2. **The eval.** `factory eval` and a first report for this version on `core` (section 7). Until then every changelog entry says "Eval: not run".
-3. **Diff analysis before review** (section 9; keys in open-factory-profile `proposals/hunk-delegation.md`).
+1. **Tools first.** Done: worker isolation and hook `strict` (flock-factory-tools `DESIGN.md`, section 8).
+2. **The eval.** Built (section 7); the first report for this version on `core` is in `CHANGELOG.md`.
+3. **The gate before the reviewers** (section 11; keys in open-factory-profile `proposals/quality-gate.md`).
+4. **Diff analysis before review** (section 9; keys in `proposals/hunk-delegation.md`).
+
+The rule between 3 and 4: **no reviewer's prompt, review stage or new reviewer changes while the last eval's checkable share is 0.3 or more over 10 or more fixed findings.** The checks the retro proposed go into the product first. Counted by hand on the five runs so far the share is 0.1 (1 of 10), so today the rule does not hold step 4 back.
+
+## The gate before the reviewers
+
+A finding a checker could have raised is a reason to add the check, not to change a reviewer. Three parts, each a version of its own, in this order.
+
+**a. What a Kotlin product's check must contain** (`x-stacks`, read by `factory doctor`; no model). Stack `kotlin-gradle`, for a repository with a `gradlew`:
+
+| Kind | The product's `./gradlew check` must | Shown by |
+|---|---|---|
+| lint | run detekt for every module with Kotlin sources, and fail on a finding | the tasks `check` would run, and a planted empty `catch` that fails it |
+| static-analysis | fail on a compiler warning | a planted unused variable that fails it |
+| architecture-test | run at least one rule about dependencies: byterails' check or a test that uses Konsist | the tasks `check` would run, and the test sources |
+| coverage | write a coverage report (Kover, XML) | the tasks `check` would run |
+
+storm-review holds one of the four today: detekt runs on one module of eight, no warning fails the build, and there is no coverage report. Closing that is a ticket in storm-review (tier 1), delivered by this factory.
+
+**b. Coverage of changed lines, as a check.** The `risk` stage gets an analyser at its front: code reads the coverage report and writes `untested` on every hunk. A hunk where no test ran half or more of its new production lines fails the stage before the grader starts, and the run goes back to `build` with those lines. The benchmark's tasks move to starting commits that have the report (the old commit plus the commit that adds it), or no trial could pass.
+
+**c. Which check could have caught it.** A stage `retro` between the last review and `handover`, worker `retro`:
+
+- It is given every finding the run raised and fixed, and tags each with what would have caught it first: a lint rule, static analysis, an architecture test, coverage, a test with the right input, or only a reviewer. For the first four it names the rule and the file in the product.
+- It writes nothing else. The runtime lists the proposed checks in the pull request's description; a person or a ticket adds them.
+- The worker's prompt is rewritten for this and it moves to the foreman's model. The pinned `engineering/retro` skill goes: it is closed to the model and wants a person to present to.
+- The automation `retro-after-merge` goes. Nothing fires it under the tools, and what it asks (a pull request on this repository per lesson) is what the lesson rule forbids a worker.
+- The eval's report gets the fixed findings by catcher and the checkable share.
+
+**Each part goes in when** the eval on `core` shows no task passing less often than with the version before it. None of them is expected to raise a pass rate: of the 21 bugs found after this factory approved, none was a checker's.
 
 ## Diff analysis before review
 
 After the build and the QA run, one stage tags every hunk of the diff in the review log; code then gives each review stage its hunks. It goes in as one major version, because the blueprint changes:
 
-- **Stage `analysis`** replaces `risk` and `regrade`. Before its worker starts, analysers (code) write facts on every hunk: what it touches (`change/area/*`), what is proven mechanical (`change/mechanical/*`), size, how often the file changes, and whether a test covers the lines (from Kover's report).
+- **Stage `analysis`** replaces `risk` and `regrade`, and takes over the coverage check of 3b. Before its worker starts, analysers (code) write facts on every hunk: what it touches (`change/area/*`), what is proven mechanical (`change/mechanical/*`), size, how often the file changes, and `untested`.
 - **Worker `analyst`** replaces `risk`, on the same model. Given the facts, it adds concerns from a closed list (`change/concern/outside-input`, `api`, `stored-data`, `concurrency`, `security`; none is a valid answer) and a `risk` grade per hunk. After a fix it is asked only about hunks that changed.
-- **Stage `review-input`, worker `prober`** (new): gets the hunks tagged `change/concern/outside-input` and tries to break them with real tool output and variations of it. It has QA's rights to write scratch files and run the product.
-- **`review-full`** gets the hunks with `risk` at or above 0.3, **`review-light`** the rest. Order: `qa-run` → `analysis` → `review-input` → `review-full` → `review-light` → `handover`, or `verify-findings` when a blocking finding is open; after a verifier that changed code, `analysis` again.
+- **Stage `review-input`, worker `prober`** (new): gets the hunks tagged `change/concern/outside-input` and tries to break them with real tool output and variations of it. It has QA's rights to write scratch files and run the product. This is where the count by hand points: 12 of the 21 bugs found after approval needed a test with the right input, 7 of them real tool output.
+- **`review-full`** gets the hunks with `risk` at or above 0.3, **`review-light`** the rest. Order: `qa-run` → `analysis` → `review-input` → `review-full` → `review-light` → `retro` → `handover`, or `verify-findings` when a blocking finding is open; after a verifier that changed code, `analysis` again.
 - **Check `every-hunk-reviewed`** before `handover`: no hunk was skipped.
 - **Handover:** the runtime writes how many findings the run raised and fixed and in which files; the foreman's prompt stops counting them.
 - **The pinned `engineering/code-review` skill** is dropped or replaced. No reviewer session in the two runs looked at loaded it, and as written it needs sub-agents and a person to ask, which a headless reviewer does not have.
 
-**It goes in when** the eval on `core` shows `sr-2-paths` passing more often than with this version (that task holds the bug a full review approved) and `sr-1c-real-output` passing no less often.
+**It goes in when** the eval on `core` shows `sr-2-paths` passing more often than with the version before it (that task holds the bug a full review approved) and `sr-1c-real-output` passing no less often.
 
 Left for later: purpose tags (feature, fix, refactor), path rules per product, review stages side by side.
