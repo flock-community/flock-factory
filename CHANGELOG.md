@@ -1,5 +1,18 @@
 # Changelog
 
+## 9.0.0 — 2026-12-21
+- Lesson: the first real run on a product (storm-review, ticket SR-1: 23 minutes, 318 turns, 9.45 USD, three build rounds, a pull request). About 60% of the cost was rework, and both rework loops started from something the builder had written down itself as an assumption that relaxed a decision of the ADR. QA saw the second bug a round early and filed it as not blocking. The grading worker left one hunk without a grade and `hasTag` passed. Workers were refused 22 times, 15 of them for scratch files; the last QA run gave up on its own inputs after them. No worker could write `AGENTS.md`, which the ticket asked for, nor keep a regression test for a bug QA found. A verifier started with nothing to verify. The Define run before it left its tickets and ADR proposals only in the run's result, with four points "not settled" after the gate. A person's review of the pull request then found a silent loss of input the reviewer had only mentioned under "what to look at". The owner asked for the whole factory to be improved from this run, which is why paths under `humanOnly` change here.
+- Change:
+  - Blueprint: `risk` and `regrade` pass only when every hunk has a grade of the current version (`everyHunk`), and the same condition decides whether `verify-findings` hands over or grades again. `review-full` goes straight to `handover` when no blocking finding is open.
+  - Write rules: the builder may edit `AGENTS.md`; the builder and QA have a scratch folder, `build/qa/`; the ticket writer (2.0.2 → 2.1.0) has its own rules and writes `docs/tickets/` and `docs/adr/`.
+  - The ticket writer writes each ticket and each proposed ADR as a file, asks a builder only for what a builder may write, and asks instead of listing what is not settled. The gate reads the files.
+  - The builder (1.3.0 → 1.4.0): an assumption fills a gap and never relaxes a ticket example or an ADR decision; it documents a new command in `AGENTS.md`.
+  - QA (1.4.0 → 1.5.0): every bug gets an acceptance test that fails because of it; what is blocking is spelled out (a broken example or ADR decision, a crash, input lost or changed without an error); no reply without news; no second run of a suite the checks show as passed.
+  - The reviewer (1.3.2 → 1.4.0): input lost without an error and a weakened `AGENTS.md` are blocking; what it would ask a person to look at is a finding to decide; on a later round it reads what changed since its verdict.
+  - The risk worker (1.5.0 → 1.5.1) grades the hunks its input lists. The handover sorts open threads into not done, deferred and assumptions.
+  - Needs flock-factory-tools with the `everyHunk` check.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). `factory validate` (tools 84c02b2) loads the tree: 12 stages, 9 workers. A stage without a worker was considered for `verify-build` and dropped: OFS v0.2.0 requires `worker` on a leaf stage.
+
 ## 8.0.0 — 2026-12-21
 - Lesson: the Open Review Format decided its open points. A grade written as an open comment with a question as its body was a thread nobody closes, and an old grade kept counting until its author resolved it. The format now has annotations (a place and its tags, no thread) and gives every tag the version of the change it was given to, so a grade of an earlier version stops counting by itself. The first implementation of that rule showed what it means here: the QA run sat between the grade and the edge that chooses the review, and the verifier's tests came after the grade, so any commit in between left the run without a grade that counts.
 - Change:
