@@ -1,1 +1,1 @@
-Grade the current diff in ORF: a comment with a `risk` tag on every hunk (the reason in the tag, the question for the reader as the body), and one `risk` tag on the diff.
+Grade the current diff in ORF: an annotation with a `risk` tag on every hunk (the reason and the question for the reader in the tag), and one `risk` tag on the diff.

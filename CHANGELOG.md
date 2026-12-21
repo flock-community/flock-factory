@@ -1,5 +1,14 @@
 # Changelog
 
+## 8.0.0 — 2026-12-21
+- Lesson: the Open Review Format decided its open points. A grade written as an open comment with a question as its body was a thread nobody closes, and an old grade kept counting until its author resolved it. The format now has annotations (a place and its tags, no thread) and gives every tag the version of the change it was given to, so a grade of an earlier version stops counting by itself. The first implementation of that rule showed what it means here: the QA run sat between the grade and the edge that chooses the review, and the verifier's tests came after the grade, so any commit in between left the run without a grade that counts.
+- Change:
+  - Blueprint: the QA run comes before the risk stage, and the risk stage chooses the review itself (`tagBelow` on its own edge), so nothing changes the code between a grade and the edge it decides. After `verify-findings`, a new stage `regrade` grades again when the grades are no longer those of the current version (`hasTag` as the edge's condition); the pull request is handed over with grades that count.
+  - The risk worker (1.4.2 → 1.5.0) writes each grade as an annotation, puts the question for the reader in the tag's `reason` and no longer resolves earlier grades.
+  - `write-orf` (2.1.3 → 2.2.0) describes annotations and `untag`, says that `selected_text` must be part of the anchored lines and that any line of the file may be anchored, and asks for `unexamined` on what a worker did not look at. `x-tags` defines `unexamined`.
+  - Needs flock-factory-tools from the commit that implements the decided format.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). The tree validates. No run has used this version yet.
+
 ## 7.1.2 — 2026-12-21
 - Lesson: the owner does not want `claude-fable-5-2` in the factory at all.
 - Change: the ticket writer (2.0.1 → 2.0.2), the reviewer (1.3.1 → 1.3.2) and retro (1.0.1 → 1.0.2) lose their own model and run on the default, `claude-opus-5-5`. The foreman and the risk worker stay on `claude-sonnet-5-5`.

@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "7.1.2"
+x-version: "8.0.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -60,6 +60,8 @@ x-tags:
     description: The worker filled a gap the ticket leaves open.
   - id: confidence
     description: How sure the worker is of what it wrote.
+  - id: unexamined
+    description: The worker did not look at this; the reason says why.
 
 x-learning:
   sources: [retro, orf-noise, eval-failure, escalation]
@@ -129,14 +131,6 @@ blueprint:
       x-check:
         checks: [{ run: "./gradlew check", timeout: 1800 }]
         onFail: prepare    # both sides again: a failing acceptance test may be QA's to change, not the builder's
-      to: risk
-
-    risk:
-      worker: risk
-      prompt: { file: stages/risk.md }
-      outputs: A risk tag per hunk and one on the diff, in ORF.
-      x-check:
-        checks: [{ orf: { hasTag: risk } }]
       to: qa-run
 
     qa-run:
@@ -147,6 +141,16 @@ blueprint:
       x-check:
         checks: [{ orf: no-own-open-blocking }]
         onFail: build
+      to: risk
+
+    # A grade counts for the version of the change it was given to. So the stage that grades is the
+    # one that chooses the review: nothing changes the code between the grade and the edge.
+    risk:
+      worker: risk
+      prompt: { file: stages/risk.md }
+      outputs: A risk tag per hunk and one on the diff, in ORF.
+      x-check:
+        checks: [{ orf: { hasTag: risk } }]
       to:
         - stage: review-light
           when: "Low risk: the light review is enough."
@@ -175,6 +179,19 @@ blueprint:
       x-check:
         checks: [{ orf: no-open-blocking }]
         onFail: build
+      to:
+        - stage: handover
+          when: "The grades are still those of this version of the change."
+          x-when: { orf: { hasTag: risk } }
+        - stage: regrade
+          when: "Otherwise: the verifier's tests changed the code after it was graded."
+
+    regrade:
+      worker: risk
+      prompt: { file: stages/risk.md }
+      outputs: A risk tag per hunk and one on the diff, in ORF, for the change as it is handed over.
+      x-check:
+        checks: [{ orf: { hasTag: risk } }]
       to: handover
 
     handover:
