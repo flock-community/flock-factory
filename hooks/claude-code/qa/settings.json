@@ -4,7 +4,10 @@
       "Edit(src/acceptanceTest/**)",
       "Edit(build/qa/**)",
       "Bash(./gradlew:*)",
-      "Bash(factory review append:*)"
+      "Bash(factory review append:*)",
+      "Bash(mkdir -p build/qa/:*)",
+      "Bash(diff:*)",
+      "Bash(git diff --no-index:*)"
     ]
   }
 }

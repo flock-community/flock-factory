@@ -9,6 +9,7 @@
       "Edit(kotlin-js-store/**)",
       "Edit(AGENTS.md)",
       "Edit(build/qa/**)",
+      "Bash(mkdir -p build/qa/:*)",
       "Bash(./gradlew:*)",
       "Bash(factory review append:*)"
     ],

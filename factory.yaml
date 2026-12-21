@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "9.1.0"
+x-version: "9.1.1"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here

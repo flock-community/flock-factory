@@ -1,5 +1,10 @@
 # Changelog
 
+## 9.1.1 — 2026-12-21
+- Lesson: the first run with add-ons (storm-review, SR-2: 23 minutes, 292 turns, 8.95 USD, one rework round, a pull request). QA was given the product's lesson "run it on the real tool's output", tried to make that output, and was refused `mkdir -p build/qa/…` and `git init` in its scratch folder; it reported which real output was missing instead. Of the nine refused commands, five were `awk` or `grep` calls that only read a file. The foreman proposed no lesson: the rework came from two bugs, not from something a worker did not know about the product.
+- Change: the `qa` hook allows `mkdir -p build/qa/…`, `diff` and `git diff --no-index`, so QA can make real `diff` and git output from files in its scratch folder without a repository of its own (`git init` and `git -C` stay refused). The `builder` hook allows `mkdir -p build/qa/…`. Paths under `humanOnly`, changed on the owner's standing instruction to improve the factory from these runs. The reading commands are handled in the runtime's shell rules (flock-factory-tools 92f0ffe), for every factory, not here.
+- Eval: not run; the eval tool doesn't exist yet (flock-factory-tools M7). `factory validate` loads the tree.
+
 ## 9.1.0 — 2026-12-21
 - Lesson: a lesson about one product had three homes (a check, an ADR, `AGENTS.md`) and none for what only one role, worker or stage must be told. SR-1b showed the gap: QA passed every hand-written example while real `diff -ru` output no longer parsed, and the only place to say "run it on the real tool's output" was `AGENTS.md`, which every worker reads, or the QA prompt here, which is about every product. The owner asked for product add-ons and approved the profile text (section 9); this entry is part of that ask, as are the changes to paths under `humanOnly`.
 - Change:
