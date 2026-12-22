@@ -7,6 +7,7 @@
 - Change: QA requires `quality-bar` too (1.6.0 → 1.7.0); its own list of what blocks is gone from its prompt.
 - Change: `prepare` no longer retells the ticket and the ADRs. The builder, the reviewer and `quality-bar` name what is in the input instead of what to open.
 - Shown without a model on storm-review's tickets: SR-2, SR-3 and SR-9 bring ADR 0009 and the whole specification (52,000 to 54,000 characters with the glossary), SR-7 and SR-8 two short ADRs (10,000). Nothing was left out.
+- Put right in passing: `README.md` had risk grading before the QA run and two benchmark tasks; it is after, and three.
 - Needs flock-factory-tools with profile section 15. `factory.yaml` is under `humanOnly`; changed on the owner's instruction that what is required is forced into context.
 - Eval: not run yet; this version stays off `main` until it has.
 

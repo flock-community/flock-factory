@@ -214,7 +214,7 @@ blueprint:
     prepare:
       worker: foreman
       prompt: { file: stages/prepare.md }
-      outputs: The ticket, its examples and the linked ADRs.
+      outputs: What this run builds, in a few lines; on rework the failed check and the side it points at.
       x-parallel: true
       to:
         - { stage: build,            when: "Always: the code change." }

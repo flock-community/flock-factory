@@ -1,11 +1,11 @@
 # flock-factory
 
-Flock's software factory as code: agents, prompts, skills, gates and benchmarks, in [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) v0.2.0 with the [Open Factory Profile](https://github.com/flock-community/open-factory-profile) 0.1. Reviews are recorded in [Open Review Format](https://github.com/flock-community/open-review-format). It runs on [flock-factory-tools](https://github.com/flock-community/flock-factory-tools), which is still being built.
+Flock's software factory as code: agents, prompts, skills, gates and benchmarks, in [Open Factory Spec](https://github.com/warpdotdev/open-factory-spec) v0.2.0 with the [Open Factory Profile](https://github.com/flock-community/open-factory-profile) 0.1. Reviews are recorded in [Open Review Format](https://github.com/flock-community/open-review-format). It runs on [flock-factory-tools](https://github.com/flock-community/flock-factory-tools), a set of command line tools.
 
 ## The flow
 
 - **Define:** an idea becomes tickets with Given/When/Then examples. You approve them.
-- **Deliver**, one approved ticket per run: build and acceptance tests in parallel → `./gradlew check` → risk grading → QA run of what changed → light review (risk < 0.3) or full review with verifier → what could have caught each fixed finding → a pull request. The run ends there; you merge it. Every failed check or blocking finding goes back to build, at most 3 rounds, then you decide.
+- **Deliver**, one approved ticket per run: build and acceptance tests in parallel → `./gradlew check` → QA run of what changed → risk grading → light review (risk < 0.3) or full review with verifier → what could have caught each fixed finding → a pull request. The run ends there; you merge it. Every failed check or blocking finding goes back to build, at most 3 rounds, then you decide.
 - **Learn:** a run proposes product lessons as add-ons, and the retro worker names the check that would have caught each fixed finding; both are listed in the pull request, and a person decides. A change to this repo merges only when the `core` benchmark shows no regression.
 
 A run starts in the product repo, from the control room or a terminal: `factory run start <factory> --idea …` for Define, `factory run start <factory> --input <ticket file> --ticket <key>` for Deliver. The factory talks to no tracker; the key is only a label for tracing.
@@ -31,7 +31,7 @@ Every change is a pull request with a version bump (see the profile, §7) and a 
 ## Before the first run
 
 - Name the product repository in `factory.yaml` (`repositories`).
-- Give the benchmark suite real past tickets of that repository, pinned to real commits, with hidden tests. `benchmarks/core` holds two of storm-review.
+- Give the benchmark suite real past tickets of that repository, pinned to real commits, with hidden tests. `benchmarks/core` holds three of storm-review.
 
 ## License
 
