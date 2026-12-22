@@ -1,5 +1,11 @@
 # Changelog
 
+## 13.1.1 — 2026-12-22
+- Lesson, from the owner: the builder should have what it takes to deliver at the level it is reviewed at, and a review should be fresh eyes for blind spots. Over the 28 trials kept, QA and the reviewers sent 38 blocking findings back on `core`. None was about style. 36 refer to the ticket, an ADR or the specification, 19 of them in their first lines as the rule that was broken: text the builder could have read. The same ones come back trial after trial: a plain diff that loses its first folder stood in 5 of the 12 `sr-2-paths` trials. The builder was told to follow the ticket's examples; what blocks a review stood only in the reviewer's prompt, and the product's priorities only went to the review role.
+- Change: the builder (1.4.0 → 1.5.0) is told what a review blocks on and reads the product's review priorities; it lists the rules it must keep with their source, has a test for each and tries to break them; a rule about all input gets a test over many inputs; and a finding is one case of a rule, so rework looks for the others. `stages/build.md` said to fix exactly the failures given, which kept it to one case a round.
+- Not changed: the reviewers, and the linters. detekt, warnings as errors and byterails run in `./gradlew check` before any review, and no finding was one a linter would have raised.
+- Eval: not run yet; this version stays off `main` until it has.
+
 ## 13.1.0 — 2026-12-22
 - Lesson: in five of the seven `sr-2-paths` trials looked at (versions 9.1.4 to 13.0.0) the first `./gradlew check` failed on a number QA had worked out by hand in its own acceptance test, four times the line of a marker. The code was right each time. The repair starts both sides again, so the builder spent one of its three rounds saying so; all three runs that escalated at the round limit had lost a round this way.
 - Change: `stages/acceptance-tests.md` tells QA not to count a line, a position or a size by hand but to let the test find it in its own input. Wording only.
