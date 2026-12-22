@@ -1,5 +1,11 @@
 # Changelog
 
+## 14.0.1 — 2026-12-22
+- Lesson: in live runs the ticket writer asked 11 questions for one small command, most of them on what an ADR or the requirements already said, or what nearly everyone would settle the same way. One run missed a wish that came with an answer ("mention it in the README").
+- Change: the ticket writer (2.1.0 → 2.2.0) settles what the documents settle, asks only for decisions that are a person's, gives each question a `suggested` answer, lists what it "Decided without asking" for the gate, and goes through every answer for wishes before it ends.
+- Change: the builder may write the root `README.md`: no worker could, so that wish could only be handed back. `hooks/**` is under `humanOnly`; changed on the owner's standing instruction to improve the factory by using it.
+- Eval: `factory eval` starts after the ticket, so it can't measure this. Tried by hand on 13.0.0 with these changes: 2, 3 and 4 questions for the same idea, 4 for another, all with a suggestion. An extra wish was handled or named as not done in all four. With the README open to the builder, the one run on it put the wish in the ticket. Not tried: a builder that writes the README.
+
 ## 14.0.0 — 2026-12-22
 - Lesson: every `sr-2-paths` trial that ended `done` without passing shipped the same bug, after QA and a full review had approved: a binary file dropped, without an error, from `diff -r` output with CRLF line ends. The fixed findings the retro classified, and nearly all counted by hand, needed a test with another input. Nobody in the run had the job of trying input the ticket does not show.
 - Change: new stage `review-input` between `risk` and `review-full`, new worker `prober`: it makes input with the real tool, varies it, runs the product on it and counts what comes out. It has QA's rights and may read the diff. It does not send the run back itself: its findings and the full review's go to the builder together, so it costs no build round of its own. The light review is as it was. `factory.yaml` and `hooks/**` are under `humanOnly`; the owner approved the roadmap this comes from, where this worker was planned with the delegation of hunks; it goes ahead of that because it needs nothing from the tools.

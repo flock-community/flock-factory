@@ -8,6 +8,7 @@
       "Edit(**/gradle.lockfile)",
       "Edit(kotlin-js-store/**)",
       "Edit(AGENTS.md)",
+      "Edit(README.md)",
       "Edit(build/qa/**)",
       "Bash(mkdir -p build/qa/:*)",
       "Bash(./gradlew:*)",
