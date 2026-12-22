@@ -1,2 +1,0 @@
-Try to break the change with input the ticket did not show: real tool output where a tool exists, and variations of what already worked. Every bug is an acceptance test under src/acceptanceTest that fails because of it and a blocking ORF issue with input, expected and actual, addressed to `coding-agent`.
-End with your review: `APPROVE` when no probe gave a wrong answer, `REJECT` when a bug of yours is open. Your summary lists the probes you ran.

@@ -5,7 +5,7 @@ What is planned for this factory, in order. Nothing here is in the blueprint unt
 1. **Tools first.** Done: worker isolation and hook `strict` (flock-factory-tools `DESIGN.md`, section 8).
 2. **The eval.** Built (section 7); the first report for this version on `core` is in `CHANGELOG.md`.
 3. **The gate before the reviewers** (section 11; profile sections 12 to 14).
-4. **Diff analysis before review** (section 9; keys in `proposals/hunk-delegation.md`).
+4. **Diff analysis before review**: on hold. Its first part, the prober, was tried and left out: see 13.1.0 in `CHANGELOG.md`.
 
 The rule between 3 and 4: **no reviewer's prompt, review stage or new reviewer changes while the last eval's checkable share is 0.3 or more over 10 or more fixed findings.** The checks the retro proposed go into the product first. Counted by hand on the first five runs the share was 0.1 (1 of 10), and 0 of 4 in the eval of 13.0.0, so today the rule does not hold step 4 back.
 
@@ -38,11 +38,13 @@ storm-review held one of the four at first, by the doctor's own run. Closing the
 
 ## Diff analysis before review
 
-After the build and the QA run, one stage tags every hunk of the diff in the review log; code then gives each review stage its hunks. It goes in as one major version, because the blueprint changes; the prober went ahead of it, because it needs nothing from the tools and is what the step's worth rests on. The rest is built only when the prober's eval holds:
+**On hold since 13.1.0.** The prober was tried first, on the whole diff before every full review, because it needs nothing from the tools and the step's worth rests on it. On `sr-2-paths` no run with it passed, and the known bug was still in the second run's last code. The rest is not built until something else raises that pass rate. What follows is the design as approved.
+
+After the build and the QA run, one stage tags every hunk of the diff in the review log; code then gives each review stage its hunks. It goes in as one major version, because the blueprint changes:
 
 - **Stage `analysis`** replaces `risk` and `regrade`, and takes over the coverage check of 3b. Before its worker starts, analysers (code) write facts on every hunk: what it touches (`change/area/*`), what is proven mechanical (`change/mechanical/*`), size, how often the file changes, and `untested`.
 - **Worker `analyst`** replaces `risk`, on the same model. Given the facts, it adds concerns from a closed list (`change/concern/outside-input`, `api`, `stored-data`, `concurrency`, `security`; none is a valid answer) and a `risk` grade per hunk. After a fix it is asked only about hunks that changed.
-- **Stage `review-input`, worker `prober`**: in the blueprint first, since 14.0.0, on the whole diff and before every full review; with delegation it gets only the hunks tagged `change/concern/outside-input`. It tries to break them with real tool output and variations of it. It has QA's rights to write scratch files and run the product. This is where the count by hand points: 12 of the 21 bugs found after approval needed a test with the right input, 7 of them real tool output.
+- **Stage `review-input`, worker `prober`** (new): gets the hunks tagged `change/concern/outside-input` and tries to break them with real tool output and variations of it. It has QA's rights to write scratch files and run the product. This is where the count by hand points: 12 of the 21 bugs found after approval needed a test with the right input, 7 of them real tool output.
 - **`review-full`** gets the hunks with `risk` at or above 0.3, **`review-light`** the rest. Order: `qa-run` → `analysis` → `review-input` → `review-full` → `review-light` → `retro` → `handover`, or `verify-findings` when a blocking finding is open; after a verifier that changed code, `analysis` again.
 - **Check `every-hunk-reviewed`** before `handover`: no hunk was skipped.
 - **Handover:** the runtime writes how many findings the run raised and fixed and in which files; the foreman's prompt stops counting them.

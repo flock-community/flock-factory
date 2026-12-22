@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "14.0.1"
+x-version: "13.1.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -229,7 +229,7 @@ blueprint:
         - stage: review-light
           when: "Low risk: the light review is enough."
           x-when: { orf: { tagBelow: { id: risk, value: 0.3 } } }
-        - stage: review-input
+        - stage: review-full
           when: "Otherwise."
 
     review-light:
@@ -240,15 +240,6 @@ blueprint:
         checks: [{ orf: no-open-blocking }]
         onFail: build
       to: retro
-
-    # Its findings and the full review's go to the builder together: a stage that sent them back on its
-    # own would cost a build round more. The edge after the full review sees both.
-    review-input:
-      worker: prober
-      prompt: { file: stages/review-input.md }
-      x-review: true
-      outputs: The probes in the summary; for every bug an acceptance test that fails and a blocking ORF issue.
-      to: review-full
 
     review-full:
       worker: reviewer
