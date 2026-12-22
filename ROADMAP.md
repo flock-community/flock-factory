@@ -7,6 +7,8 @@ What is planned for this factory, in order. Nothing here is in the blueprint unt
 3. **The gate before the reviewers** (section 11; profile sections 12 to 14).
 4. **Diff analysis before review**: on hold. Its first part, the prober, was tried and left out: see 13.1.0 in `CHANGELOG.md`.
 
+**How a change is tested**, cheapest first: `factory validate` and `factory doctor` (no model); one stage of a real run again, `factory run again <run> <stage>` (minutes, about a dollar); the next real ticket; the eval, only before a release to `main`, in the background when no ticket is being built.
+
 The rule between 3 and 4: **no reviewer's prompt, review stage or new reviewer changes while the last eval's checkable share is 0.3 or more over 10 or more fixed findings.** The checks the retro proposed go into the product first. Counted by hand on the first five runs the share was 0.1 (1 of 10), and 0 of 4 in the eval of 13.0.0, so today the rule does not hold step 4 back.
 
 ## The gate before the reviewers
@@ -51,6 +53,8 @@ After the build and the QA run, one stage tags every hunk of the diff in the rev
 - **Handover:** the runtime writes how many findings the run raised and fixed and in which files; the foreman's prompt stops counting them.
 - **The pinned `engineering/code-review` skill** went in 13.2.0: no reviewer ever opened it.
 
-**It goes in when** the eval on `core` shows `sr-2-paths` passing more often than with the version before it (that task holds the bug a full review approved) and `sr-1c-real-output` passing no less often.
+**It goes in when** a real run lets a bug through that this step catches when the run's review is done again with it, and the eval shows no task passing less often. The two tasks that were to decide it left the suite in 15.0.1: their tickets are too big.
+
+Seen in use: a reviewer who wants to know how a library behaves cannot read it (SR-10 passed with a line that held on the JVM only). Give a worker the sources of the libraries a product uses, read only, when a second ticket shows the same.
 
 Left for later: purpose tags (feature, fix, refactor), path rules per product, review stages side by side.

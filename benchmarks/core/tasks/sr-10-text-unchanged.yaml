@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/flock-community/open-factory-profile/main/schema/benchmark-task.schema.json
+title: "What SR-8's review left"
+prompt: |
+  # SR-10. What SR-8's review left
+
+  Repair, not a roadmap step. From the review of SR-8 on 2026-12-22: a body with bytes that are not UTF-8 is stored changed, and a proxy that answers for a server that restarts ends the event stream for good.
+
+  **Goal:** nothing a client sends is stored changed, and a server that is away for a moment is a lost connection, whoever says so.
+
+  **Examples**
+  - **A body that is not UTF-8.** Given `POST /api/reviews/r1/fixture-events` with `{"text":"` + the byte 0xFF + `"}`, Then the answer is 400, `application/json`, an `ApiError` as in `storm.ws`, and the log of r1 is as it was.
+  - **Text that is UTF-8 stays as it is.** Given the same request with the text `één 🎉`, Then the answer is 201 and reading the log gives `één 🎉`.
+  - **A proxy says the server is away.** Given a collector of `events()` that has event 1, and a server that breaks the stream, answers 503 once and then answers again, Then the collector gets event 2 once and does not fail. The same holds for 502 and 504.
+  - **Any other refusal ends the stream.** Given an answer 500 or 404 to the event stream, Then `collect` fails with a `StormApiException` and the server gets no second request.
+
+  **Non-goals:**
+  - A growing retry delay, a limit on retries.
+  - Following redirects.
+
+  **Module:**
+  - `api` or `server` where a request body becomes text, `client` (`StormClient`).
+
+  **Decisions:** [ADR 0005](../adr/0005-wirespec-contract.md), and [ADR 0013](../adr/0013-when-something-fails-halfway.md).
+successCriteria: "The ticket's examples hold through the server's HTTP API and `StormClient.events`, and `./gradlew check` stays green."
+tags: [server, client, repair, kotlin-multiplatform, storm-review]
+x-starting-repo-refs:
+  # The commit the ticket was built from.
+  - "github:flock-community/storm-review@c0e3758c2196e0ee7a71d8c531eb83ca3039f941b7c468f0cf40c23250ce3271"
+x-hidden-tests:
+  from: benchmarks/core/hidden/sr-10-text-unchanged
+  to: src/acceptanceTest/kotlin/hidden
+x-check:
+  checks:
+    - { run: "./gradlew check", timeout: 1800 }

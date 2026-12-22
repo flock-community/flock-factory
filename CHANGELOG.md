@@ -1,5 +1,12 @@
 # Changelog
 
+## 15.0.1
+
+- Lesson: two of the three benchmark tasks were tickets this factory now refuses (13 and 25 examples), and all three were about one parser, so the eval measured a situation that no longer occurs and nothing else.
+- Change (`benchmarks/**` is a person's; done on the owner's standing instruction): `sr-1c-real-output` and `sr-2-paths` go; `sr-3-known-lines` (9 examples, the parser) and `sr-10-text-unchanged` (4 examples, server and client) come. Each hidden test also holds a case that the ticket's goal covers and no example names. The roadmap says how a change is tested, and what now decides on the diff analysis.
+- Shown: the hidden tests fail at the starting commit for the right reason (4 of 15 and 8 of 11) and pass on what the factory delivered (the second three times in a row).
+- Eval result: none; no worker, stage or check changed. Results of before are for other tasks and compare with nothing here.
+
 ## 15.0.0 — 2026-12-22
 - Lesson, from the owner: "a builder can finish it in one day" is nonsense, a model can't plan. The ticket writer was told so, and wrote SR-2 with 25 examples; that ticket passed 3 of 13 trials. The builder's work on SR-7, with 9 examples, took nine minutes.
 - Change: `x-tickets` and the check `tickets: sized` on stage `ticket` (profile, section 16): code counts the examples. None, or more than 10, goes back to the writer before a person is asked to approve, and no run starts on such a ticket.

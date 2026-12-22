@@ -1,4 +1,4 @@
 name: core
 description: Past tickets of storm-review, replayed from their starting commit. Success is decided by hidden tests.
 stage: prepare
-tasks: [sr-1b-read-whole, sr-1c-real-output, sr-2-paths]
+tasks: [sr-1b-read-whole, sr-3-known-lines, sr-10-text-unchanged]

@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/flock-community/open-factory-profile/main/schema/benchmark-task.schema.json
+title: "The lines a file's diff knows, on each side"
+prompt: |
+  # SR-3. The lines a file's diff knows, on each side
+
+  Ticket of roadmap step 1, from factory run 20261221-081722 (Define). Split in factory run 20261222-175809, because 14 examples were too many for one build. Built in order: SR-3, SR-11, SR-12, SR-13.
+
+  **Goal:** for a path and a side (old or new), `diff lines` and `core` say which lines the diff knows, whether those are the whole file, and whether the file exists on that side, for every kind of file the diff can hold.
+
+  Each line on a side gets one of three answers (ADR 0009):
+  - a known line (in `known`);
+  - a line the diff shows the file does not have (not in `known`, and `whole` is true, or `exists` is false);
+  - a line the diff does not know (not in `known`, `whole` false, `exists` true).
+
+  **What is there today** (checked against the code after SR-9): `DiffFile.linesOn(side)` in `core/src/commonMain/kotlin/community/flock/storm/core/Diff.kt` and `diff lines <file> <path> <OLD|NEW>` in the launcher (`Launcher.kt`, `DiffJson.lines`) already give these answers, a path not in the diff included. They are pinned for small inline diffs (`DiffLinesTest`, `LauncherDiffLinesTest`) and for the type change through the launcher; most cases below are not pinned. One answer is wrong: example 9. The other examples hold today and need a test, not a change.
+
+  **Examples**
+
+  The JSON is one line on stdout, exit 0, as ADR 0009 sets it. Fixture paths are under `spec/open-review-format/examples/` or `core/src/jvmTest/resources/`.
+
+  1. **Renamed file.** Given `valid/anchors-renamed-file.diff` (`old.kt` renamed to `new.kt`, hunk `@@ -2,2 +3,2 @@`), When `diff lines <file> new.kt OLD` runs, Then it prints `{"file":"in-diff","exists":true,"whole":false,"known":[2,3]}`; with `NEW`, `known` is `[3,4]`.
+  2. **Line outside the hunks.** Given a modified file `m.kt` with the one hunk `@@ -3,3 +3,2 @@` (` c`, `-d`, ` e`), When its lines are asked, Then old side `known` is `[3,4,5]` and new side `[3,4]`, `whole` false and `exists` true on both: old line 1 and new line 9 are lines the diff does not know.
+  3. **Added file.** Given `invalid/line-not-in-file-added.diff` (`n.kt`, `@@ -0,0 +1,3 @@`), When the lines of `n.kt` are asked, Then `NEW` prints `{"file":"in-diff","exists":true,"whole":true,"known":[1,2,3]}`, so new line 4 is a line the file does not have; `OLD` prints `{"file":"in-diff","exists":false,"whole":false,"known":[]}`, so every old line is one the file does not have.
+  4. **Deleted file.** Given `valid/anchors-deleted-file.diff` (`d.kt`, `@@ -1,2 +0,0 @@`), When the lines of `d.kt` are asked, Then `OLD` prints `{"file":"in-diff","exists":true,"whole":true,"known":[1,2]}`, so old line 3 is a line the file does not have; `NEW` prints `{"file":"in-diff","exists":false,"whole":false,"known":[]}`.
+  5. **Files with no known lines.** Given a modified binary file (`Binary files a/b.png and b/b.png differ` under a `diff --git` line), a rename-only file (`rename from`/`rename to`, no hunk) and a mode-only file (`old mode 100644`, `new mode 100755`, no hunk), When each is asked on either side, Then it prints `{"file":"in-diff","exists":true,"whole":false,"known":[]}`: a file of the diff whose every line is one the diff does not know, a different answer from `"file":"not-in-diff"`. An added binary file (`new file mode`, `Binary files /dev/null and b/b.png differ`) gives the same on `NEW` and `"exists":false` on `OLD`.
+  6. **Empty new file.** Given a new empty file (`diff --git a/e.kt b/e.kt`, `new file mode 100644`, `index 0000000..e69de29`, no hunk), When its lines are asked, Then `OLD` prints `"exists":false` and `NEW` prints `{"file":"in-diff","exists":true,"whole":false,"known":[]}`: nothing is said about its lines. The mirror holds for a deleted empty file: `NEW` does not exist, `OLD` is `exists` true, `whole` false, `known` empty.
+  7. **Not in the diff.** Given `valid/anchors-renamed-file.diff`, When `diff lines <file> old.kt OLD` or `… old.kt NEW` runs, Then it prints `{"file":"not-in-diff","exists":true,"whole":false,"known":[]}`: a file is looked up by its path only, and a renamed file's old path is not its path.
+  8. **A type change.** Given `tool-output/git-diff-typechange.diff`, When the lines of `tc` are asked, Then each side prints `{"file":"in-diff","exists":true,"whole":true,"known":[1]}`: line 1 is known and line 2 is a line the file does not have.
+  9. **A type change with a binary side.** Given `diff --git a/t b/t`, `deleted file mode 100644`, `--- a/t`, `+++ /dev/null`, `@@ -1 +0,0 @@`, `-x`, directly followed by `diff --git a/t b/t`, `new file mode 100644`, `Binary files /dev/null and b/t differ`, When the lines of `t` are asked, Then `NEW` prints `{"file":"in-diff","exists":true,"whole":false,"known":[]}`: every new line is one the diff does not know. `OLD` prints `{"file":"in-diff","exists":true,"whole":true,"known":[1]}`. Today `NEW` answers `"whole":true`, which calls every line of the binary file absent. The mirror (a binary old side, a text new side) answers the same way with the sides swapped.
+
+  **Non-goals:**
+  - The hunk of a line and `diff hunk`: SR-11.
+  - Refusing an argument too many: SR-12.
+  - The ORF anchor check itself (`path-not-in-diff`, `line-not-in-file`, `selected-text-mismatch`), a later step.
+  - Ranges across sides, a checkout, re-anchoring, lookup by a renamed file's old path.
+  - Any change to what `diff parse` or `diff stats` answers.
+
+  **Module:**
+  - `core/src/commonMain` (`Diff.kt`), tests in `core/src/commonTest` (inline diffs) and `core/src/jvmTest` (the fixtures above, read from disk).
+  - The root launcher (`src/main`), its unit tests in `src/test/kotlin/community/flock/storm/harness`, and `src/acceptanceTest`.
+
+  **Tests:** rules with inline diff strings in `core/src/commonTest`, so JVM and wasm run them and iOS compiles them; the spec's and the tool-output `.diff` files read from disk in `core/src/jvmTest` only, and never edited. One acceptance test per example in `src/acceptanceTest`, through `diff lines`.
+
+  **Decisions:** [ADR 0009](../adr/0009-reading-a-unified-diff.md) (three answers for a line, a type change is one file, lookup by path only, the launcher's JSON).
+successCriteria: "The ticket's examples hold through the launcher `diff lines <file> <path> <OLD|NEW>`, and `./gradlew check` stays green."
+tags: [parser, repair, kotlin-multiplatform, storm-review]
+x-starting-repo-refs:
+  # The commit the ticket was built from.
+  - "github:flock-community/storm-review@f848eb16a021c32380edfb0c7ffcacb81f470f05d59d5f6de87b6824af90f22a"
+x-hidden-tests:
+  from: benchmarks/core/hidden/sr-3-known-lines
+  to: src/acceptanceTest/kotlin/hidden
+x-check:
+  checks:
+    - { run: "./gradlew check", timeout: 1800 }
