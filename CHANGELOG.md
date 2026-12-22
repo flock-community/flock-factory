@@ -4,6 +4,8 @@
 - Lesson, from the owner: "a builder can finish it in one day" is nonsense, a model can't plan. The ticket writer was told so, and wrote SR-2 with 25 examples; that ticket passed 3 of 13 trials. The builder's work on SR-7, with 9 examples, took nine minutes.
 - Change: `x-tickets` and the check `tickets: sized` on stage `ticket` (profile, section 16): code counts the examples. None, or more than 10, goes back to the writer before a person is asked to approve, and no run starts on such a ticket.
 - Change: the ticket writer (2.3.0 → 2.4.0) is no longer told a duration. It is told to split by behaviour, and not to merge or drop examples to get under the limit.
+- Lesson, from building SR-8 with 14.1.1: `check` passed, and the analyser `coverage` failed twice on the same commit. It made the coverage report again, which ran the acceptance tests again once QA had used the app in between; one that waits ten seconds for a screen failed on a busy machine. The run went back to the builder with good code, at 15 minutes for the first of the two rounds.
+- Change: the analyser reads the report that `check` wrote and makes one only when there is none. It also saves the 45 to 110 seconds that took in every run.
 - 10 is a first number, on thin evidence: tickets with 9 to 13 examples went through, those with 20 and more gave trouble. Real tickets correct it.
 - `factory.yaml` is under `humanOnly`; changed on the owner's word above.
 - Eval: `factory eval` starts after the ticket and gives no ticket key, so it can't measure this.

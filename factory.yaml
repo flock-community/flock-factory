@@ -156,8 +156,10 @@ x-stacks:
 # Facts about every changed hunk, written by code before a stage's worker starts (profile, section 13).
 x-analysers:
   - id: coverage
-    # stdin holds the hunks and stdout the answer, so Gradle may touch neither.
-    run: "./gradlew koverXmlReport </dev/null >&2 && factory analyse coverage --jacoco build/reports/kover/report.xml"
+    # `check` wrote the report for this code (the gate's `coverage`), and nobody has changed production
+    # code since. Making it again runs the tests again, and one that then fails by chance sends good
+    # code back. Only when it is gone: stdin holds the hunks and stdout the answer, so Gradle may touch neither.
+    run: "{ test -f build/reports/kover/report.xml || ./gradlew koverXmlReport </dev/null >&2; } && factory analyse coverage --jacoco build/reports/kover/report.xml"
     tags: [untested]
     timeout: 1800
 
