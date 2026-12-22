@@ -1,5 +1,12 @@
 # Changelog
 
+## 14.1.1 — 2026-12-22
+- Lesson, from building SR-7 with 14.1.0: the first `./gradlew check` failed on three detekt findings in the builder's own test. Its stop hook and `stages/build.md` ran `./gradlew test`, so lint, types and architecture were first seen a stage later, and the repair started both sides again: 6 of the run's 21 minutes.
+- Change: the builder's stop hook and `stages/build.md` run `./gradlew check -x acceptanceTest`. Without the acceptance tests, as QA is writing those at that moment.
+- Shown without a model on that run's commits: the hook's command fails on the first build with those three findings (35 seconds) and passes on the second (21 seconds). `hooks/**` is under `humanOnly`; changed on the owner's instruction that linters do their share before a review.
+- 14.1.0 in use: SR-7 went from ticket to pull request in 21 minutes for 5.89 USD, with no blocking finding. A test of my own, not the factory's, cut the log at each of its 118 bytes: the new store recovers from all of them, the old one from 5.
+- Eval: not run; the same holds as for 14.1.0.
+
 ## 14.1.0 — 2026-12-22
 - Lesson: a worker that is told to read a document mostly doesn't. Over 418 sessions of the eval's trials nobody but one reviewer opened the glossary: 0 of 68 builders, 1 of 43 full reviews. The ORF specification was opened by 17 of 68 builders and 12 of 43 reviews. ADRs reached the builder only as `prepare` retold them, between 38 and 96 per cent word for word. In the two builds of 13.2.0 looked at, the builder did not open the product's review priorities, though told to.
 - Change: `x-documents` (profile, section 15): the runtime puts the product's glossary, and the decisions and specifications the ticket links to, word for word in the context of every worker that builds, tests, grades or reviews. The run's record lists which documents each start had.

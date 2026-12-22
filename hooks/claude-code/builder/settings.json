@@ -24,7 +24,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "grep -Eq '\"stop_hook_active\": ?true' && exit 0; ./gradlew test -q || { echo 'gradlew test fails: fix it before you stop' >&2; exit 2; }",
+            "command": "grep -Eq '\"stop_hook_active\": ?true' && exit 0; ./gradlew check -x acceptanceTest -q || { echo 'gradlew check -x acceptanceTest fails: fix it before you stop. Leave what is only about src/acceptanceTest: QA is writing there' >&2; exit 2; }",
             "timeout": 1800
           }
         ]
