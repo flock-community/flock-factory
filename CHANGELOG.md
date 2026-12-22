@@ -10,6 +10,7 @@
 - Change: the ticket writer writes an example as what the user or the caller gets, not as how the code gets there. The builder says so in its summary when one example costs far more than the others, with what would do instead.
 - 15.0.0 in use: SR-9, a rewrite of the diff parser that may change no answer, in one build round: 23 minutes, 7.08 USD, no blocking finding. The builder met no lint error after it stopped, and the coverage step took one second. A comparison of my own over 300,049 diffs found no difference between the old and the new parser.
 - The limit in use: the ticket writer split SR-3 (14 examples, four more inside one of them) into four tickets of 9, 10, 5 and 2. 2.6 minutes, 1.11 USD, right first time. No example was lost, and the four that sat inside one now stand apart.
+- SR-10 (two repairs): 30 minutes, 5.53 USD, two build rounds. The second was QA's doing: it found a way to store changed text that the ticket had not thought of. The retro named the lint rule that would have caught it. The rule is in the product now and catches both that fault and the one of SR-8 when planted: the first lesson of the retro that became a check.
 - 10 is a first number, on thin evidence: tickets with 9 to 13 examples went through, those with 20 and more gave trouble. Real tickets correct it.
 - `factory.yaml` is under `humanOnly`; changed on the owner's word above.
 - Eval: `factory eval` starts after the ticket and gives no ticket key, so it can't measure this.
