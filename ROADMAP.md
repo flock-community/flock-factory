@@ -48,7 +48,7 @@ After the build and the QA run, one stage tags every hunk of the diff in the rev
 - **`review-full`** gets the hunks with `risk` at or above 0.3, **`review-light`** the rest. Order: `qa-run` → `analysis` → `review-input` → `review-full` → `review-light` → `retro` → `handover`, or `verify-findings` when a blocking finding is open; after a verifier that changed code, `analysis` again.
 - **Check `every-hunk-reviewed`** before `handover`: no hunk was skipped.
 - **Handover:** the runtime writes how many findings the run raised and fixed and in which files; the foreman's prompt stops counting them.
-- **The pinned `engineering/code-review` skill** is dropped or replaced. No reviewer session in the two runs looked at loaded it, and as written it needs sub-agents and a person to ask, which a headless reviewer does not have.
+- **The pinned `engineering/code-review` skill** went in 13.2.0: no reviewer ever opened it.
 
 **It goes in when** the eval on `core` shows `sr-2-paths` passing more often than with the version before it (that task holds the bug a full review approved) and `sr-1c-real-output` passing no less often.
 

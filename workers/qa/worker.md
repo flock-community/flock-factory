@@ -1,7 +1,8 @@
 ---
 description: Writes acceptance tests from the ticket's examples and tries the running app.
 workerRole: verify
-x-version: "1.5.0"
+x-required-skills: [write-orf]
+x-version: "1.6.0"
 hooks:
   - format: claude-code
     path: hooks/claude-code/qa

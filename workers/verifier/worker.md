@@ -1,7 +1,8 @@
 ---
 description: Tries to disprove every blocking finding and keeps only real ones.
 workerRole: verify
-x-version: "1.2.0"
+x-required-skills: [write-orf]
+x-version: "1.3.0"
 hooks:
   - format: claude-code
     path: hooks/claude-code/verifier
