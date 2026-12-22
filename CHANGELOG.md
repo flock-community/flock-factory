@@ -1,5 +1,10 @@
 # Changelog
 
+## 14.0.0 — 2026-12-22
+- Lesson: every `sr-2-paths` trial that ended `done` without passing shipped the same bug, after QA and a full review had approved: a binary file dropped, without an error, from `diff -r` output with CRLF line ends. The fixed findings the retro classified, and nearly all counted by hand, needed a test with another input. Nobody in the run had the job of trying input the ticket does not show.
+- Change: new stage `review-input` between `risk` and `review-full`, new worker `prober`: it makes input with the real tool, varies it, runs the product on it and counts what comes out. It has QA's rights and may read the diff. It does not send the run back itself: its findings and the full review's go to the builder together, so it costs no build round of its own. The light review is as it was. `factory.yaml` and `hooks/**` are under `humanOnly`; the owner approved the roadmap this comes from, where this worker was planned with the delegation of hunks; it goes ahead of that because it needs nothing from the tools.
+- Eval: not run yet; this version stays off `main` until it has. Tried on its own on the three results that had shipped the bug: it found that bug in two, each with a failing test, and in one of them a second bug, a commit message that quotes git's `Binary files` line and breaks the parse. It approved the third. None of its blocking findings was wrong. 2.30 USD and 9 minutes a time. Its prompt was drafted by someone who knew the bug and names line ends among the things to vary, so this task flatters it.
+
 ## 13.0.1 — 2026-12-22
 - Lesson: in five of the seven `sr-2-paths` trials looked at (versions 9.1.4 to 13.0.0) the first `./gradlew check` failed on a number QA had worked out by hand in its own acceptance test, four times the line of a marker. The code was right each time. The repair starts both sides again, so the builder spent one of its three rounds saying so; all three runs that escalated at the round limit had lost a round this way.
 - Change: `stages/acceptance-tests.md` tells QA not to count a line, a position or a size by hand but to let the test find it in its own input. Wording only.

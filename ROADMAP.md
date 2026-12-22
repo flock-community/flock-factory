@@ -38,11 +38,11 @@ storm-review held one of the four at first, by the doctor's own run. Closing the
 
 ## Diff analysis before review
 
-After the build and the QA run, one stage tags every hunk of the diff in the review log; code then gives each review stage its hunks. It goes in as one major version, because the blueprint changes:
+After the build and the QA run, one stage tags every hunk of the diff in the review log; code then gives each review stage its hunks. It goes in as one major version, because the blueprint changes; the prober went ahead of it, because it needs nothing from the tools and is what the step's worth rests on. The rest is built only when the prober's eval holds:
 
 - **Stage `analysis`** replaces `risk` and `regrade`, and takes over the coverage check of 3b. Before its worker starts, analysers (code) write facts on every hunk: what it touches (`change/area/*`), what is proven mechanical (`change/mechanical/*`), size, how often the file changes, and `untested`.
 - **Worker `analyst`** replaces `risk`, on the same model. Given the facts, it adds concerns from a closed list (`change/concern/outside-input`, `api`, `stored-data`, `concurrency`, `security`; none is a valid answer) and a `risk` grade per hunk. After a fix it is asked only about hunks that changed.
-- **Stage `review-input`, worker `prober`** (new): gets the hunks tagged `change/concern/outside-input` and tries to break them with real tool output and variations of it. It has QA's rights to write scratch files and run the product. This is where the count by hand points: 12 of the 21 bugs found after approval needed a test with the right input, 7 of them real tool output.
+- **Stage `review-input`, worker `prober`**: in the blueprint first, since 14.0.0, on the whole diff and before every full review; with delegation it gets only the hunks tagged `change/concern/outside-input`. It tries to break them with real tool output and variations of it. It has QA's rights to write scratch files and run the product. This is where the count by hand points: 12 of the 21 bugs found after approval needed a test with the right input, 7 of them real tool output.
 - **`review-full`** gets the hunks with `risk` at or above 0.3, **`review-light`** the rest. Order: `qa-run` → `analysis` → `review-input` → `review-full` → `review-light` → `retro` → `handover`, or `verify-findings` when a blocking finding is open; after a verifier that changed code, `analysis` again.
 - **Check `every-hunk-reviewed`** before `handover`: no hunk was skipped.
 - **Handover:** the runtime writes how many findings the run raised and fixed and in which files; the foreman's prompt stops counting them.
