@@ -1,5 +1,13 @@
 # Changelog
 
+## 15.0.2
+
+- Lesson: a ticket that says there is no acceptance test to write got one all the same, twice: 266 lines in SR-9 and 115 in SR-13, the second a copy of the unit test the ticket asked for. Each cost money and has to be kept up.
+- Change: `stages/acceptance-tests.md` says to write none then. The QA run still tries every example.
+- Shown with `factory run again` on real runs (1.00 USD, under 2 minutes): SR-9 and SR-13 get no test now, with the reason in one line, at 0.24 USD instead of 1.06 and 0.55; SR-12, which wants tests, gets the same five.
+- Eval result: not run for this; it comes before the release to `main`.
+- The rest of the split, on 15.0.0 and 15.0.1: SR-12 (5 examples) 9 minutes and 2.52 USD, SR-13 (2 examples) 8 minutes and 2.48 USD, one build round each. So all four parts of the ticket that was too big were right the first time.
+
 ## 15.0.1
 
 - Lesson: two of the three benchmark tasks were tickets this factory now refuses (13 and 25 examples), and all three were about one parser, so the eval measured a situation that no longer occurs and nothing else.
