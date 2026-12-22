@@ -12,6 +12,7 @@
 - The limit in use: the ticket writer split SR-3 (14 examples, four more inside one of them) into four tickets of 9, 10, 5 and 2. 2.6 minutes, 1.11 USD, right first time. No example was lost, and the four that sat inside one now stand apart.
 - SR-10 (two repairs): 30 minutes, 5.53 USD, two build rounds. The second was QA's doing: it found a way to store changed text that the ticket had not thought of. The retro named the lint rule that would have caught it. The rule is in the product now and catches both that fault and the one of SR-8 when planted: the first lesson of the retro that became a check.
 - The first part of the split, SR-3 with 9 examples: one build round, 14 minutes, 3.80 USD, no finding. 56 answers compared with real git output and the real files: none wrong.
+- The second part, SR-11 with 10 examples: one build round, 16 minutes, 4.32 USD, no finding.
 - Two of the three benchmark tasks (13 and 25 examples) are over the limit, and all three are about one parser. They have to be replaced before the next full eval.
 - 10 is a first number, on thin evidence: tickets with 9 to 13 examples went through, those with 20 and more gave trouble. Real tickets correct it.
 - `factory.yaml` is under `humanOnly`; changed on the owner's word above.
