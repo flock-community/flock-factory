@@ -7,7 +7,7 @@ What is planned for this factory, in order. Nothing here is in the blueprint unt
 3. **The gate before the reviewers** (section 11; profile sections 12 to 14).
 4. **Diff analysis before review** (section 9; keys in `proposals/hunk-delegation.md`).
 
-The rule between 3 and 4: **no reviewer's prompt, review stage or new reviewer changes while the last eval's checkable share is 0.3 or more over 10 or more fixed findings.** The checks the retro proposed go into the product first. Counted by hand on the five runs so far the share is 0.1 (1 of 10), so today the rule does not hold step 4 back.
+The rule between 3 and 4: **no reviewer's prompt, review stage or new reviewer changes while the last eval's checkable share is 0.3 or more over 10 or more fixed findings.** The checks the retro proposed go into the product first. Counted by hand on the first five runs the share was 0.1 (1 of 10), and 0 of 4 in the eval of 13.0.0, so today the rule does not hold step 4 back.
 
 ## The gate before the reviewers
 
