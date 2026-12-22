@@ -8,6 +8,7 @@
 - Change: the analyser reads the report that `check` wrote and makes one only when there is none. It also saves the 45 to 110 seconds that took in every run.
 - Lesson, from the same run: one example of SR-8 said how instead of what, a request with exactly `after=2`. The builder met it with a second HTTP client and a parser of its own, 437 lines with their tests, while every event already arrived once and in order without them. Neither QA nor the reviewer called it too much. A person took it out again.
 - Change: the ticket writer writes an example as what the user or the caller gets, not as how the code gets there. The builder says so in its summary when one example costs far more than the others, with what would do instead.
+- 15.0.0 in use: SR-9, a rewrite of the diff parser that may change no answer, in one build round: 23 minutes, 7.08 USD, no blocking finding. The builder met no lint error after it stopped, and the coverage step took one second. A comparison of my own over 300,049 diffs found no difference between the old and the new parser.
 - 10 is a first number, on thin evidence: tickets with 9 to 13 examples went through, those with 20 and more gave trouble. Real tickets correct it.
 - `factory.yaml` is under `humanOnly`; changed on the owner's word above.
 - Eval: `factory eval` starts after the ticket and gives no ticket key, so it can't measure this.
