@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "14.0.0"
+x-version: "14.1.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -32,6 +32,17 @@ x-skill-sources:
 # (profile, section 9). The runtime loads the accepted ones; a worker never does.
 x-addons:
   path: factory
+  # What the review weighs, for who builds and who tests too.
+  guides:
+    review: [builder, qa]
+
+# What the product decided, in a worker's context word for word (profile, section 15). A document
+# that is linked comes with the documents it links to: a ticket brings its ADRs, an ADR its specification.
+x-documents:
+  - { file: GLOSSARY.md, given: always, workers: [builder, qa, reviewer, ticket-writer] }
+  - { file: docs/product-brief.md, given: always, workers: [ticket-writer] }
+  - { file: "docs/**/*.md", given: linked, workers: [builder, qa, reviewer, risk, ticket-writer, verifier] }
+  - { file: "spec/**/*.md", given: linked, workers: [builder, qa, reviewer, risk, ticket-writer, verifier] }
 
 # What the check of a product on a stack must contain (profile, section 12). `factory doctor` runs each
 # command in a throwaway worktree of the product's HEAD; exit 0 means the requirement holds.

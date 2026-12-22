@@ -1,3 +1,3 @@
-Start from the idea in the run input. Read the product brief, the glossary and the ADRs first.
+Start from the idea in the run input. Go by the product brief and the glossary in your input, and read the ADRs first.
 Settle what they settle, then ask for the decisions that are a person's.
 Then write the tickets as files under `docs/tickets/`, each with Given/When/Then examples and non-goals, and the decisions as proposed ADRs under `docs/adr/`. End with a summary that lists the files, one line each, every decision you took from an answer, and what you decided without asking.

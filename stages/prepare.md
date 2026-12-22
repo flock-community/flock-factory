@@ -1,2 +1,2 @@
-Collect the ticket, its examples and the linked ADRs. Your summary is the input of the stages after you, so put all three in it, complete.
-On a later round the build's check failed: add the failed check from your input to your summary, and say which side it points at, the code or an acceptance test.
+Say in a few lines what this run builds. Every worker after you has the run input word for word, and the product's documents it links to: do not retell them. When the input only names a ticket, name its file as `docs/tickets/<KEY>.md` and put its text in your summary, complete.
+On a later round the build's check failed: put the failed check from your input in your summary, and say which side it points at, the code or an acceptance test.

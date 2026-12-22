@@ -1,5 +1,15 @@
 # Changelog
 
+## 14.1.0 — 2026-12-22
+- Lesson: a worker that is told to read a document mostly doesn't. Over 418 sessions of the eval's trials nobody but one reviewer opened the glossary: 0 of 68 builders, 1 of 43 full reviews. The ORF specification was opened by 17 of 68 builders and 12 of 43 reviews. ADRs reached the builder only as `prepare` retold them, between 38 and 96 per cent word for word. In the two builds of 13.2.0 looked at, the builder did not open the product's review priorities, though told to.
+- Change: `x-documents` (profile, section 15): the runtime puts the product's glossary, and the decisions and specifications the ticket links to, word for word in the context of every worker that builds, tests, grades or reviews. The run's record lists which documents each start had.
+- Change: `x-addons.guides`: the builder and QA get the review priorities the reviewer gets.
+- Change: QA requires `quality-bar` too (1.6.0 → 1.7.0); its own list of what blocks is gone from its prompt.
+- Change: `prepare` no longer retells the ticket and the ADRs. The builder, the reviewer and `quality-bar` name what is in the input instead of what to open.
+- Shown without a model on storm-review's tickets: SR-2, SR-3 and SR-9 bring ADR 0009 and the whole specification (52,000 to 54,000 characters with the glossary), SR-7 and SR-8 two short ADRs (10,000). Nothing was left out.
+- Needs flock-factory-tools with profile section 15. `factory.yaml` is under `humanOnly`; changed on the owner's instruction that what is required is forced into context.
+- Eval: not run yet; this version stays off `main` until it has.
+
 ## 14.0.0 — 2026-12-22
 - Lesson, from the owner, who asked which analysis is used: "the doctor should have found this". It had passed storm-review, because it asked whether detekt runs in every module and planted one empty `catch` in one of them. What it missed: the rules on complexity were off in seven of eight modules, on purpose, for one file; Flock's idiom rules had never run in any, as the plugin was there and no config named its rule set; no rule that needs types ran; and two dependencies had a known, high vulnerability.
 - Change: requirement `lint` plants a mistake, a function that is too complex and a break of an idiom rule in every module, and names each module and rule that stays silent.
