@@ -3,6 +3,7 @@
     "deny": [
       "Edit(config/detekt/**)",
       "Edit(**/detekt.yml)",
+      "Edit(**/osv-scanner.toml)",
       "Edit(**/byterails.dsl)",
       "Edit(**/byterails.kts)",
       "Edit(src/test/kotlin/architecture/**)",

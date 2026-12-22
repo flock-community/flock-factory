@@ -1,5 +1,13 @@
 # Changelog
 
+## 14.0.0 — 2026-12-22
+- Lesson, from the owner, who asked which analysis is used: "the doctor should have found this". It had passed storm-review, because it asked whether detekt runs in every module and planted one empty `catch` in one of them. What it missed: the rules on complexity were off in seven of eight modules, on purpose, for one file; Flock's idiom rules had never run in any, as the plugin was there and no config named its rule set; no rule that needs types ran; and two dependencies had a known, high vulnerability.
+- Change: requirement `lint` plants a mistake, a function that is too complex and a break of an idiom rule in every module, and names each module and rule that stays silent.
+- Change: new requirement `static-analysis`: detekt with types, shown by a `!!` planted in every module with a JVM target.
+- Change: new requirement of the new kind `dependencies` (profile, section 12): osv-scanner over the lock files. The database is fetched and the list of dependencies stays on the machine. What a person accepts is in the product's `osv-scanner.toml`, which no worker may edit.
+- Shown on storm-review: on `main` of today the three fail with all of the above; with its strict detekt pull request one line is left, complexity in `core`, which ticket SR-9 is for.
+- Not in the eval: `x-stacks` is read by the doctor and never by a run. The one line for workers is the deny rule on `osv-scanner.toml`.
+
 ## 13.2.0 — 2026-12-22
 - Lesson, from the owner: the builder should have what it takes to deliver at the level it is reviewed at, and a review should be fresh eyes for blind spots. Over the 28 trials kept, QA and the reviewers sent 38 blocking findings back on `core`. None was about style. 36 refer to the ticket, an ADR or the specification, 19 of them in their first lines as the rule that was broken: text the builder could have read. The same ones come back trial after trial: a plain diff that loses its first folder stood in 5 of the 12 `sr-2-paths` trials. The builder was told to follow the ticket's examples; what blocks a review stood only in the reviewer's prompt, and the product's priorities only went to the review role.
 - Lesson, from the owner: an agent is an agent because of its context. The builder had six skills on quality. In 100 builder sessions none was opened, nor the reviewers' `code-review` in 71 full reviews. A skill is opened when the worker thinks of it; only `write-orf`, which the prompts name, was. Two of them also said what is wrong here: confirm the tests with the user, commit your work.
