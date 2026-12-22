@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/flock-community/open-factory-profile/main/schema/benchmark-task.schema.json
+title: "A diff is read whole: nothing between or after files is skipped unseen"
+prompt: |
+  # SR-1b. A diff is read whole: nothing between or after files is skipped unseen
+
+  Rework of SR-1, found by a person's review of its pull request (branch `factory/20261221-082446`).
+  Built on that branch, before it merges. The decisions are in
+  [ADR 0009](../adr/0009-reading-a-unified-diff.md), paragraphs "Text that is not part of the diff" and
+  "A hunk header is checked".
+
+  **Goal:** the parser never drops part of a diff without an error, and never returns a hunk whose numbers cannot be used.
+
+  **Examples**
+  - **A hunk after a mail's `From ` line.** Given the text (lines separated by line feeds) `--- a/e.kt`, `+++ b/e.kt`, `@@ -1 +1 @@`, `-a`, `+b`, `-- `, `2.43.0`, an empty line, `From 1 Mon`, `Subject: x`, an empty line, `@@ -10 +10 @@`, `-secret`, `+dropped`, `--- a/f.kt`, `+++ b/f.kt`, `@@ -1 +1 @@`, `-c`, `+d`, When parsed, Then the parse fails with an error that names line 12 (`@@ -10 +10 @@`, the first hunk-shaped line after the signature) and says that only one diff can be read. Today it returns `e.kt` and `f.kt` and the hunk at line 12 is gone.
+  - **Prose that starts with `From `.** Given a file's hunks, then `-- `, `some words`, `From here on`, ` @@ x`, `-removed`, `+added`, When parsed, Then the parse fails and names the line ` @@ x`, the first hunk-shaped line after the signature.
+  - **A series of patches.** Given the output of `git format-patch -2 --stdout` (two mails), When parsed, Then the parse fails at the first hunk-shaped line after the first mail's signature (the `---` line under the second mail's message) and says that only one diff can be read. Given the output of `git log -p` for two commits, Then it fails at the second `commit` line with the same message (today the message blames the hunk before it).
+  - **A signature at the end.** Given one mail from `git format-patch -1 --stdout`, which ends with `-- `, a version line and an empty line, When parsed, Then it parses: the signature after the last hunk is skipped.
+  - **Text between files.** Given two files with a line `some words` between the first file's last hunk and the second file's `diff --git` line, When parsed, Then the parse fails and names that line. Given a line `Only in a: x.kt` there instead, or empty lines, Then it parses.
+  - **Line 0.** Given `@@ -0,1 +0,1 @@`, When parsed, Then the parse fails, names the line and says a hunk cannot start at line 0 unless its count is 0. Given `@@ -0,0 +1,3 @@` (an added file), Then it parses.
+  - **Numbers too large.** Given `@@ -2147483647,2 +2147483647,2 @@`, When parsed, Then the parse fails and names the line; no line number wraps to a negative number.
+  - **Hunks out of order.** Given a file with the hunks `@@ -5 +5 @@` and then `@@ -1,6 +1,6 @@`, When parsed, Then the parse fails, names the second header and says its lines overlap or come before the hunk above it.
+  - **Every earlier example of SR-1 still holds**, the spec fixtures included.
+  - **Launcher.** Given a file with the first example's text, When `./gradlew :run --args="diff parse <file>"` runs, Then stdout is empty, stderr names line 12 and the exit code is 1.
+
+  **Non-goals:** everything SR-2 and SR-3 cover; reading a series of patches; a byte order mark; the wording of other error messages.
+
+  **Module:** `core/src/commonMain` and its tests in `core/src/commonTest`; one acceptance test for the launcher example in `src/acceptanceTest`. `AGENTS.md` and the ADR are already updated on this branch by a person: do not change them.
+successCriteria: "The ticket's examples hold through the launcher `diff parse <file>`, and `./gradlew check` stays green."
+tags: [parser, rework, kotlin-multiplatform, storm-review]
+x-starting-repo-refs:
+  # Branch benchmark/sr-1b-read-whole: the commit the ticket was built from (6ce2f32), plus the coverage report.
+  - "github:flock-community/storm-review@1433725f1c18caa495c5d5bf6c32cf5d341b2472a6df3b61244c3073214e6245"
+x-hidden-tests:
+  from: benchmarks/core/hidden/sr-1b-read-whole
+  to: src/acceptanceTest/kotlin/hidden
+x-check:
+  checks:
+    - { run: "./gradlew check", timeout: 1800 }
