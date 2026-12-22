@@ -7,6 +7,8 @@
 - Shown with `factory run again` on real runs (1.00 USD, under 2 minutes): SR-9 and SR-13 get no test now, with the reason in one line, at 0.24 USD instead of 1.06 and 0.55; SR-12, which wants tests, gets the same five.
 - Eval result: not run for this; it comes before the release to `main`.
 - The rest of the split, on 15.0.0 and 15.0.1: SR-12 (5 examples) 9 minutes and 2.52 USD, SR-13 (2 examples) 8 minutes and 2.48 USD, one build round each. So all four parts of the ticket that was too big were right the first time.
+- In use on 15.0.2: SR-14 (8 examples, the build itself) one build round, 17 minutes and 4.27 USD, and approved with a bug: QA said it could not try two examples, because it may not change a build file, and nobody else tried them. The way that QA is allowed is a lesson in the product now. SR-15, the repair (5 examples), 25 minutes and 4.53 USD: QA used that lesson and tried every example. A person's repeat of all cases found nothing.
+- SR-15 took a second round for nothing: QA put a slow check in the background, ended its turn to wait, had to hand in its result at once and rejected its own unfinished work. Fixed in the tools, not here: a worker has no background commands any more.
 
 ## 15.0.1
 
