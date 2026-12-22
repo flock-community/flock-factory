@@ -1,5 +1,13 @@
 # Changelog
 
+## 15.0.0 — 2026-12-22
+- Lesson, from the owner: "a builder can finish it in one day" is nonsense, a model can't plan. The ticket writer was told so, and wrote SR-2 with 25 examples; that ticket passed 3 of 13 trials. The builder's work on SR-7, with 9 examples, took nine minutes.
+- Change: `x-tickets` and the check `tickets: sized` on stage `ticket` (profile, section 16): code counts the examples. None, or more than 10, goes back to the writer before a person is asked to approve, and no run starts on such a ticket.
+- Change: the ticket writer (2.3.0 → 2.4.0) is no longer told a duration. It is told to split by behaviour, and not to merge or drop examples to get under the limit.
+- 10 is a first number, on thin evidence: tickets with 9 to 13 examples went through, those with 20 and more gave trouble. Real tickets correct it.
+- `factory.yaml` is under `humanOnly`; changed on the owner's word above.
+- Eval: `factory eval` starts after the ticket and gives no ticket key, so it can't measure this.
+
 ## 14.1.1 — 2026-12-22
 - Lesson, from building SR-7 with 14.1.0: the first `./gradlew check` failed on three detekt findings in the builder's own test. Its stop hook and `stages/build.md` ran `./gradlew test`, so lint, types and architecture were first seen a stage later, and the repair started both sides again: 6 of the run's 21 minutes.
 - Change: the builder's stop hook and `stages/build.md` run `./gradlew check -x acceptanceTest`. Without the acceptance tests, as QA is writing those at that moment.
