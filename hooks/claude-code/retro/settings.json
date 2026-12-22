@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(factory review append:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)"
+    ]
+  }
+}

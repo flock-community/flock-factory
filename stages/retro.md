@@ -1,0 +1,1 @@
+For every fixed finding in your input: read it, its replies and the change that fixed it, and tag its root with the first thing that would have caught it. One finding at a time; two findings may name the same rule in the same words. Your summary is one line per finding: its id, the tag, and why.
