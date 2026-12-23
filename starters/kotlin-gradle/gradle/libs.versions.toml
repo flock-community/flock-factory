@@ -1,0 +1,18 @@
+[versions]
+kotlin = "2.4.21"
+detekt = "2.0.0-alpha.5"
+# The Kotlin that the detekt above was built with; it refuses to run with another one.
+detekt-engine-kotlin = "2.4.0"
+flock-detekt = "1.3.0"
+byterails = "0.0.20"
+kover = "0.9.11"
+
+[libraries]
+detekt-ktlint = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
+flock-detekt-kotlin-idiom = { module = "community.flock:kotlin-idiom-detekt-rules", version.ref = "flock-detekt" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
+byterails = { id = "community.flock.byterails", version.ref = "byterails" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+
+# Written by tools, not by people: collapsed in diffs.
+**/gradle.lockfile linguist-generated=true
+gradle/wrapper/** linguist-generated=true

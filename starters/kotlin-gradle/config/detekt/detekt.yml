@@ -1,0 +1,65 @@
+# On top of detekt's defaults, which find mistakes and most complexity. A rule set of a plugin does nothing
+# until it is named here. People change this file; a factory worker may not.
+
+complexity:
+  CognitiveComplexMethod:
+    active: true
+  # A test class has a function per example, each named with a sentence. detekt knows only `src/test`.
+  LongMethod:
+    excludes: &tests ['**/test/**', '**/acceptanceTest/**']
+  TooManyFunctions:
+    excludes: *tests
+
+naming:
+  FunctionNaming:
+    excludes: *tests
+
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: false
+  ReturnCount:
+    active: false
+
+# Flock's rules on Kotlin idiom.
+kotlin-idioms:
+  active: true
+  UseEnumEntries:
+    active: true
+  UseDataObject:
+    active: true
+  UseMultiDollarInterpolation:
+    active: true
+  UseObjectForStaticHolder:
+    active: true
+  UsePropertyForGetter:
+    active: true
+
+# Layout. Off is only where a line breaks and the name of a file, on which detekt has its own rule:
+# those ask for many edits and find no slip.
+ktlint:
+  ArgumentListWrapping:
+    active: false
+  BinaryExpressionWrapping:
+    active: false
+  BlankLineBetweenWhenConditions:
+    active: false
+  ClassSignature:
+    active: false
+  Filename:
+    active: false
+  FunctionLiteral:
+    active: false
+  FunctionSignature:
+    active: false
+  MaximumLineLength:
+    active: false
+  ParameterListWrapping:
+    active: false
+  PropertyWrapping:
+    active: false
+  StatementWrapping:
+    active: false
+  Wrapping:
+    active: false

@@ -1,5 +1,13 @@
 # Changelog
 
+## 17.0.0
+
+- Lesson: the owner wants to use the factory, and nobody but its maker had ever set it up. In an empty project the doctor gave seven failures, and passing it meant building the whole Kotlin gate by hand.
+- Change: `starters/kotlin-gradle`, a small app that passes the doctor once its owner fills in the brief, the glossary and the owner's name. The guide to all of it is the site in flock-factory-tools.
+- What building it showed, fixed here: the gate on compiler warnings found no source in a project whose code is in the root, the most common layout there is; the builder's rule named the folder `kotlin-js-store`, so every product had to have one, and is a rule on `yarn.lock` now; the builder could not write `settings-gradle.lockfile`, which `--write-locks` may change.
+- `factory.yaml` and `hooks/**` are under `humanOnly`; changed on the owner's request to make the factory ready to use.
+- Eval result: none; no prompt, stage or skill changed.
+
 ## 16.0.0
 
 - Lesson: `quality-bar` and the reviewer's prompt leave layout to `./gradlew check`, and no check looked at it. SR-24 was approved with `named[arg] =args`; the reviewer saw it and could only mention it in passing. The doctor said all was well, because it asks for the lint rules it knows and nobody had asked for these.

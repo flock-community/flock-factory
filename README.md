@@ -20,6 +20,7 @@ A run starts in the product repo, from the control room or a terminal: `factory 
 | `skills/`, `workers/*/skills/` | Our own skills (versioned) |
 | `hooks/claude-code/` | `guard`: protected paths for every worker. One folder per worker: what it may change and run; the builder's stop hook |
 | `automations/` | Production watch |
+| `starters/` | A product to begin with, per stack |
 | `benchmarks/core/` | The eval set: past tickets with hidden tests |
 | `CHANGELOG.md` | Every version: lesson, change, eval result |
 | `ROADMAP.md` | What is planned, in order; nothing in it is in the blueprint yet |
@@ -28,10 +29,11 @@ A run starts in the product repo, from the control room or a terminal: `factory 
 
 Every change is a pull request with a version bump (see the profile, §7) and a `CHANGELOG.md` entry. Paths listed in `x-learning.humanOnly` are changed by people only. Validate with the schemas in the profile repo; editors pick them up from the `yaml-language-server` line.
 
-## Before the first run
+## Use it
 
-- Name the product repository in `factory.yaml` (`repositories`).
-- Give the benchmark suite real past tickets of that repository, pinned to real commits, with hidden tests. `benchmarks/core` holds three of storm-review.
+[Install it on Debian](https://github.com/flock-community/flock-factory-tools/blob/main/site/src/content/docs/install.md), then copy the starter in `starters/kotlin-gradle`. A product needs no change here.
+
+To measure a change to the factory on your own product, name its repository in `factory.yaml` (`repositories`) and give a suite in `benchmarks/` real past tickets of it, pinned to real commits, with hidden tests. `benchmarks/core` holds three of storm-review.
 
 ## License
 
