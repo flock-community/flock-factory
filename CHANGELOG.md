@@ -1,5 +1,14 @@
 # Changelog
 
+## 18.0.0
+
+- Lesson: every agent had the whole internet, and with it a way to send out what it reads. None of them needs it: what a worker should know belongs in the repository or in a skill.
+- Change: a `networkPolicy`. A build reaches package registries, and the five workers that run no build (`ticket-writer`, `foreman`, `risk`, `reviewer`, `retro`) reach only their model. github.com is not on the list, as anyone can post there. Needs tools that enforce it (`networkPolicy` in their DESIGN §8), and one build by a person before a product's first run.
+- A worker that had to guess says which skill it needed; the pull request lists it. That is in the tools, so no prompt changed.
+- Change: the architecture requirement of the Kotlin stack plants a dependency that the rules must refuse, in each module with a `byterails.dsl`. It only asked whether the rules run, and a file that forbids nothing passed.
+- `factory.yaml` is under `humanOnly`; changed on the owner's request to limit internet access, and on the standing instruction that the doctor finds such gaps by itself.
+- Eval result: EVAL
+
 ## 17.0.0
 
 - Lesson: the owner wants to use the factory, and nobody but its maker had ever set it up. In an empty project the doctor gave seven failures, and passing it meant building the whole Kotlin gate by hand.

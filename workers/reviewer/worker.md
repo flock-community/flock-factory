@@ -2,7 +2,8 @@
 description: Finds bugs and design problems in a diff and writes them as ORF threads.
 workerRole: review
 x-required-skills: [quality-bar, write-orf]
-x-version: "1.6.1"
+x-version: "1.7.0"
+networkPolicy: {}   # nothing but the model
 hooks:
   - format: claude-code
     path: hooks/claude-code/reviewer

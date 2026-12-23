@@ -1,7 +1,8 @@
 ---
 description: Turns an idea into small tickets with examples, by asking instead of guessing.
 workerRole: spec
-x-version: "2.4.0"
+x-version: "2.5.0"
+networkPolicy: {}   # nothing but the model
 hooks:
   - format: claude-code
     path: hooks/claude-code/ticket-writer
