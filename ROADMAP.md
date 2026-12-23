@@ -19,7 +19,7 @@ A finding a checker could have raised is a reason to add the check, not to chang
 
 | Kind | The product's `./gradlew check` must | Shown by |
 |---|---|---|
-| lint | run detekt for every module with Kotlin sources, with the rules on mistakes, on complexity and Flock's on idiom | a break of each, planted in every module, that is reported there |
+| lint | run detekt for every module with Kotlin sources, with the rules on mistakes, on complexity, Flock's on idiom and ktlint's on layout | a break of each, planted in every module, that is reported there |
 | static-analysis | run detekt with types for every module with a JVM target; fail on a compiler warning | a `!!` planted in every such module; a planted call to a deprecated function that fails it |
 | architecture-test | run at least one rule about dependencies: byterails' check or a test that uses Konsist | the tasks `check` would run, and the test sources |
 | coverage | write a coverage report (Kover, XML) | the tasks `check` would run |

@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "15.0.2"
+x-version: "16.0.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -56,7 +56,7 @@ x-stacks:
     when: "gradlew"
     gate:
       - kind: lint
-        name: detekt fails every Kotlin project on a mistake, on complexity and on Flock's idiom rules
+        name: detekt fails every Kotlin project on a mistake, on complexity, on Flock's idiom rules and on layout
         timeout: 900
         run: |
           set -u
@@ -65,7 +65,7 @@ x-stacks:
           dirs=$(git ls-files '*.kt' | grep -E '(^|/)src/(main|[A-Za-z0-9]*Main)/kotlin/' | awk '{ p = $0; sub(/(^|\/)src\/.*/, "", p); if (!(p in seen)) { seen[p] = 1; sub(/\/[^\/]*$/, ""); print } }')
           for d in $dirs; do
             { printf 'fun gateSwallows() {\n    try {\n    } catch (e: IllegalStateException) {\n    }\n}\n\n'
-              printf 'class GateGetter {\n    fun getGate(): Int = 1\n}\n\nfun gateComplex(n: Int): Int {\n    var r = 0\n'
+              printf 'val gateLayout =1\n\nclass GateGetter {\n    fun getGate(): Int = 1\n}\n\nfun gateComplex(n: Int): Int {\n    var r = 0\n'
               for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do printf '    if (n == %s) r += n\n' "$i"; done
               printf '    return r\n}\n'; } > "$d/GateCanary.kt"
           done
@@ -74,12 +74,12 @@ x-stacks:
           for d in $dirs; do
             p=$(echo "$d" | sed -E 's#(^|/)src/.*##; s#/#:#g')
             echo "$plan" | grep -q "^:${p:+$p:}detekt SKIPPED\$" || { echo ":$p: check does not run detekt"; bad=1; }
-            for rule in EmptyCatchBlock CyclomaticComplexMethod UsePropertyForGetter; do
+            for rule in EmptyCatchBlock CyclomaticComplexMethod UsePropertyForGetter SpacingAroundOperators; do
               echo "$out" | grep -F "$d/GateCanary.kt:" | grep -q "\[$rule\]" || { echo ":$p: detekt does not report $rule"; bad=1; }
             done
           done
           [ $bad = 0 ] || exit 1
-          echo "detekt reports a mistake, complexity and Flock's idiom rules in: $(echo $dirs | wc -w) projects"
+          echo "detekt reports a mistake, complexity, Flock's idiom rules and layout in: $(echo $dirs | wc -w) projects"
       - kind: static-analysis
         name: detekt knows the types in every Kotlin project with a JVM target
         timeout: 1800

@@ -1,5 +1,14 @@
 # Changelog
 
+## 16.0.0
+
+- Lesson: `quality-bar` and the reviewer's prompt leave layout to `./gradlew check`, and no check looked at it. SR-24 was approved with `named[arg] =args`; the reviewer saw it and could only mention it in passing. The doctor said all was well, because it asks for the lint rules it knows and nobody had asked for these.
+- Change: the lint requirement of the Kotlin stack asks for ktlint's rules on layout too: `factory doctor` plants `val gateLayout =1` in every project and wants it reported. No prompt changed; what the prompts said is true now.
+- Which layout rules a product turns on is its own choice. storm-review leaves out where a line breaks, import order and file names (its ADR 0017): with those off, the rules found one break in the whole repository, the slip of SR-24.
+- `factory.yaml` is under `humanOnly`; changed on the owner's standing instruction that the doctor finds such gaps by itself.
+- In use before this, on 15.0.2: SR-16 to SR-24, nine tickets, 48.8 USD. Six took one build round, SR-16 two and SR-17 three, each for a real bug. SR-19's second was for nothing: a machine that restarted ended its check halfway, and the runtime took that for a failure. Fixed in the tools.
+- Eval result: none; no worker, stage or skill changed.
+
 ## 15.0.2
 
 - Lesson: a ticket that says there is no acceptance test to write got one all the same, twice: 266 lines in SR-9 and 115 in SR-13, the second a copy of the unit test the ticket asked for. Each cost money and has to be kept up.
