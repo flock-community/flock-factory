@@ -7,7 +7,8 @@
 - A worker that had to guess says which skill it needed; the pull request lists it. That is in the tools, so no prompt changed.
 - Change: the architecture requirement of the Kotlin stack plants a dependency that the rules must refuse, in each module with a `byterails.dsl`. It only asked whether the rules run, and a file that forbids nothing passed.
 - `factory.yaml` is under `humanOnly`; changed on the owner's request to limit internet access, and on the standing instruction that the doctor finds such gaps by itself.
-- Eval result: EVAL
+- In use: the doctor holds with the network closed on storm-review (web and browser tests included) and on a small product made from the starter. SR-28 of storm-review: one build round, 20 minutes, 4.17 USD, no finding; the only hosts refused were Claude Code's own usage reports, which the tools now switch off, and Chrome's update check.
+- Eval result: none; no stage or skill changed, and of the workers only what they may reach.
 
 ## 17.0.0
 
