@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.0.2
+
+- Lesson: with the queue a person approves tickets in the chat, and had to read 450 words for two small ones: every answer told back, every file, every check.
+- Change: the ticket writer (2.5.1) ends with at most 150 words: the tickets, and what the person could have wanted otherwise. A ticket made from one in a tracker names it.
+- Eval result: none; the next ticket through the queue had a summary of about 120 words.
+
 ## 18.0.1
 
 - Lesson: the owner: "a human will not read it and just ask a coding agent to fix it". That was about the doctor's report, and as true of every pull request: about 3,900 words.
