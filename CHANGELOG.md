@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.0.1
+
+- Lesson: the owner: "a human will not read it and just ask a coding agent to fix it". That was about the doctor's report, and as true of every pull request: about 3,900 words.
+- Change: the handover writes at most 120 plain words: what the product can do now, what to decide, what to look at. The tools fold the record of the run away under it.
+- Eval result: none; shown with `factory run again` on SR-28, where the text went from 600 words to 100.
+
 ## 18.0.0
 
 - Lesson: every agent had the whole internet, and with it a way to send out what it reads. None of them needs it: what a worker should know belongs in the repository or in a skill.
