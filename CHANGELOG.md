@@ -10,6 +10,12 @@
 - `factory.yaml` is under `humanOnly`; only its version changed, as every change asks.
 - Eval result: not run. No stage of a delivery run, no check and no gate changed; the ticket stage is not in the `core` suite. Checked instead: `factory validate` passes on this tree; a filled-in copy of the new starter passes `./gradlew check` and every item of `factory doctor --offline` (tools decb000), the gate's five kinds on all four modules included; a planted reference in each strict package of Groupmind's rules fails `byterailsCheck`, and a package they do not name fails it as `UNDECLARED`. byterails itself should learn multiplatform modules; until then the starter's root build file gives each one a source set `main`.
 
+## 18.1.2
+
+- Lesson: the builder of storm-review's SR-46 ran `./gradlew check -x acceptanceTest` seven times and failed six times in a row, about 15 of its 45 minutes. Gradle stops at the first failed task, so the lint findings of one module hid those of the next.
+- Change: the build stage runs the check with `--continue`. storm-review sets `org.gradle.continue=true` as well, which also covers the Stop hook and the gate.
+- Eval result: none yet. Tried by hand with a lint finding in three modules: one run reported all three, against two before. SR-46 was the first ticket with 18.1.1 and its gate check found nothing in the acceptance tests.
+
 ## 18.1.1
 
 - Lesson: two of the last fifteen tickets of storm-review (SR-39, SR-44) went back after `./gradlew check` for one to three lint findings, all in the acceptance tests. The builder's code is linted before it stops; the acceptance tests were not, and a round starts both workers again.
