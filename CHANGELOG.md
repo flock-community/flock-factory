@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.1.0
+
+- Lesson: the tools stopped a worker at 5 USD and 100 turns, which nobody had asked for. Two builders of storm-review (SR-40, SR-41) were cut off with only lint findings left, and each cost a round. The owner: "it should be configurable in the factory configuration", unlimited by default, with a time limit of an hour for coding agents; "if time limit is hit, the story is too complicated and needs a split".
+- Change: `x-limits` with `timeout: 3600`, and nothing on money. A ticket whose worker runs past it goes back to the ticket writer. Needs tools that know the key.
+- `factory.yaml` is under `humanOnly`; changed on the owner's request above.
+- Eval result: none; no stage, worker or skill changed. The tools' tests play a ticket that runs past the limit, is split and is built.
+
 ## 18.0.2
 
 - Lesson: with the queue a person approves tickets in the chat, and had to read 450 words for two small ones: every answer told back, every file, every check.

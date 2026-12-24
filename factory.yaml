@@ -3,7 +3,7 @@ schemaVersion: "0.2.0"
 name: flock-factory
 description: Kotlin delivery factory. Tickets with examples in; each run ends at a reviewed pull request that a person merges.
 x-profile: "open-factory-profile@0.1"
-x-version: "18.0.2"
+x-version: "18.1.0"
 
 repositories:
   - { owner: flock-community, name: flock-factory }   # this tree; hooks live here
@@ -64,6 +64,11 @@ x-documents:
 x-tickets:
   files: "docs/tickets/*.md"
   maxExamples: 10
+
+# How long one start of a worker may take, in seconds (profile, section 17). A ticket that takes longer
+# is too big and goes back to be split. No limit on money: a worker cut off in its work costs a round.
+x-limits:
+  timeout: 3600
 
 # What the check of a product on a stack must contain (profile, section 12). `factory doctor` runs each
 # command in a throwaway worktree of the product's HEAD; exit 0 means the requirement holds.
