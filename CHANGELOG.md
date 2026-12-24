@@ -1,5 +1,13 @@
 # Changelog
 
+## 18.3.0
+
+- Lesson: the owner, on 2026-12-24, for Groupmind's first runs: "Use fable as llm model in the factory as well."
+- Change: every worker runs on `claude-fable-5-2`. `workerDefaults` named `claude-opus-5-5`; the foreman (1.4.0 → 1.5.0), the retro (2.1.0 → 2.2.0) and the risk grader (1.8.0 → 1.9.0) named `claude-sonnet-5-5` themselves and now take the default. No prompt, stage, check or gate changed.
+- To know: this model costs more per token than the ones it replaces (about twice the default, four times the three small workers), and `x-limits` sets a time and no amount. It needs an account that keeps data for 30 days; with zero data retention a worker's first request is refused. `factory run times` on the next tickets shows what it does to the time of a run.
+- `factory.yaml` is under `humanOnly`; changed on the owner's request above.
+- Eval result: not run: the `core` suite takes hours and an amount nobody set. Checked instead: `factory validate` passes on this tree, and Claude Code answers a request with `--model claude-fable-5-2` on the machine of Groupmind's first run. Whether rounds, findings and time get better is to be read from Groupmind's first tickets against storm-review's last ones.
+
 ## 18.2.1
 
 - Lesson: the workers of storm-review's SR-48 saw two unsteady tests and wrote them down as not blocking, because they passed when run again: a crash inside Compose ("not found in RectList", seen by the test writer and twice by QA) and a limit of 100 ms that a busy machine breaks (283 ms once). The factory approved, and GitHub's check then failed on that crash. Both had a cause in the tests: they drew on another thread than the app does, and they timed one pass on a shared machine.
