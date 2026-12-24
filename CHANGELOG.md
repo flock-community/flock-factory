@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.1.1
+
+- Lesson: two of the last fifteen tickets of storm-review (SR-39, SR-44) went back after `./gradlew check` for one to three lint findings, all in the acceptance tests. The builder's code is linted before it stops; the acceptance tests were not, and a round starts both workers again.
+- Change: the acceptance-tests stage lints what it wrote before it stops. A check as the builder has it, in its Stop hook, would be stronger; `hooks/**` is under `humanOnly`, so that is for a person to decide when this is not enough.
+- Eval result: none yet; to be read from the next tickets with `factory run times`, which counts what sent work back.
+
 ## 18.1.0
 
 - Lesson: the tools stopped a worker at 5 USD and 100 turns, which nobody had asked for. Two builders of storm-review (SR-40, SR-41) were cut off with only lint findings left, and each cost a round. The owner: "it should be configurable in the factory configuration", unlimited by default, with a time limit of an hour for coding agents; "if time limit is hit, the story is too complicated and needs a split".
