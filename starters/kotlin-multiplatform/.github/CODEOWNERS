@@ -1,0 +1,16 @@
+# Who must review a change to a path, when branch protection asks for a review of code owners.
+# Replace <your-github-name> by @name (a user) or @org/team, everywhere; until then no path has an owner.
+
+# What the factory's workers may not change:
+/config/detekt/** <your-github-name>
+**/detekt.yml <your-github-name>
+**/osv-scanner.toml <your-github-name>
+**/byterails.dsl <your-github-name>
+**/byterails.kts <your-github-name>
+/src/test/kotlin/architecture/** <your-github-name>
+**/src/main/resources/db/migration/** <your-github-name>
+/.github/** <your-github-name>
+/.claude/** <your-github-name>
+
+# Add-ons to the factory's prompts; some decide what a review lets through:
+/factory/** <your-github-name>

@@ -55,6 +55,8 @@ After the build and the QA run, one stage tags every hunk of the diff in the rev
 
 **It goes in when** a real run lets a bug through that this step catches when the run's review is done again with it, and the eval shows no task passing less often. The two tasks that were to decide it left the suite in 15.0.1: their tickets are too big.
 
+Seen in use, on the gate, for a person to decide (`factory.yaml` is under `humanOnly`): the gate's `static-analysis` finds a JVM target by the task names `compileKotlin` and `compileKotlinJvm`. A multiplatform module whose JVM target has another name, such as `desktop`, is passed without a planted `!!`; `starters/kotlin-multiplatform` names its target `jvm` for that reason. Listing the targets from the build would close it.
+
 Seen in use: a reviewer who wants to know how a library behaves cannot read it (SR-10 passed with a line that held on the JVM only). Give a worker the sources of the libraries a product uses, read only, when a second ticket shows the same.
 
 Left for later: purpose tags (feature, fix, refactor), path rules per product, review stages side by side.

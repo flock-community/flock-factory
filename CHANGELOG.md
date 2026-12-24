@@ -1,5 +1,15 @@
 # Changelog
 
+## 18.2.0
+
+- Lesson: Groupmind, the second product, is a server with Compose apps. The only starter is one module with a command line, so its build was made by hand. Five things stopped it before the doctor said `ok` on every line: byterails cannot be applied to a multiplatform module, which has no source set `main`; Maven Central's refusal (429) for an `androidx` library it never had ended the search before Google's repository was asked; the lint knew only `src/test` as a test folder and no composable; the Compose compiler marks every class of a module, so every package needs `androidx.compose.runtime`; and the screen test function most examples show is deprecated, which fails a build with warnings as errors. Two more were seen before they could: the gate does not look at a JVM target that is not called `jvm`, and the desktop app's libraries differ per operating system, as would its locks. And a ticket that adds a package to a module whose byterails rules name every package fails `byterailsCheck` on every round: the guard keeps `byterails.dsl` from all workers, the ticket writer included, and nothing told the person.
+- Change:
+  - `starters/kotlin-multiplatform`: four modules (`domain`, `contract`, `server` with Ktor, `app` with Compose for the desktop and the web) with the seven in place and named in its README, and acceptance tests that start the server as its own process. No Android and no iOS: the first needs its SDK wherever the check runs, the second cannot be compiled on Linux.
+  - The ticket writer (2.5.1 → 2.6.0) says in a ticket, under **Before the build**, and in its summary what only a person may write: a package the architecture rules do not name yet, a lint setting, a migration. `stages/ticket.md` gives the summary a line for it.
+  - `ROADMAP.md` notes the gate's blind spot for a JVM target with another name. Closing it is a change to `factory.yaml`, under `humanOnly`, so that is for a person.
+- `factory.yaml` is under `humanOnly`; only its version changed, as every change asks.
+- Eval result: not run. No stage of a delivery run, no check and no gate changed; the ticket stage is not in the `core` suite. Checked instead: `factory validate` passes on this tree; a filled-in copy of the new starter passes `./gradlew check` and every item of `factory doctor --offline` (tools decb000), the gate's five kinds on all four modules included; a planted reference in each strict package of Groupmind's rules fails `byterailsCheck`, and a package they do not name fails it as `UNDECLARED`. byterails itself should learn multiplatform modules; until then the starter's root build file gives each one a source set `main`.
+
 ## 18.1.1
 
 - Lesson: two of the last fifteen tickets of storm-review (SR-39, SR-44) went back after `./gradlew check` for one to three lint findings, all in the acceptance tests. The builder's code is linted before it stops; the acceptance tests were not, and a round starts both workers again.

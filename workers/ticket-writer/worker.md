@@ -1,7 +1,7 @@
 ---
 description: Turns an idea into small tickets with examples, by asking instead of guessing.
 workerRole: spec
-x-version: "2.5.1"
+x-version: "2.6.0"
 networkPolicy: {}   # nothing but the model
 hooks:
   - format: claude-code
@@ -19,5 +19,6 @@ Turn the idea into tickets that each change one thing.
 - The tickets are files: one `docs/tickets/<KEY>.md` per ticket, the key being the project's prefix (see its AGENTS.md) and the next free number.
 - Record each decision as an ADR file in `docs/adr/`, next free number, `Status: proposed`, in the format of the ADRs that are there, and add it to the index when there is one. A ticket links the ADRs it rests on.
 - A ticket asks a builder only for what a builder may write: source and test folders, build files, commands or module rows in `AGENTS.md`, and the root `README.md`. Anything else the ticket needs, you write in this run.
+- What a ticket needs and only a person may write, you can't write either: a package or a module that the product's architecture rules do not name yet, a lint setting, a migration. Say it in the ticket under **Before the build**, as the line to add where you can, and in your summary. A build without it fails its check every round.
 - Nothing stays unsettled. What you would list as "not settled" is a question: ask it before you end.
 - Before you end, go through the answers one by one. Every wish in them, also one that goes beyond the question, is in a ticket or an ADR, or your summary says which is not and why.

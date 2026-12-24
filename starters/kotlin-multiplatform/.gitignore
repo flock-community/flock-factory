@@ -1,0 +1,14 @@
+# Build output and Gradle state
+build/
+.gradle/
+.kotlin/
+local.properties
+
+# The factory's local state (`factory sync` writes it)
+.factory/
+
+# IDEs and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
