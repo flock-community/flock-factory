@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.1.2
+
+- Lesson: the builder of storm-review's SR-46 ran `./gradlew check -x acceptanceTest` seven times and failed six times in a row, about 15 of its 45 minutes. Gradle stops at the first failed task, so the lint findings of one module hid those of the next.
+- Change: the build stage runs the check with `--continue`. storm-review sets `org.gradle.continue=true` as well, which also covers the Stop hook and the gate.
+- Eval result: none yet. Tried by hand with a lint finding in three modules: one run reported all three, against two before. SR-46 was the first ticket with 18.1.1 and its gate check found nothing in the acceptance tests.
+
 ## 18.1.1
 
 - Lesson: two of the last fifteen tickets of storm-review (SR-39, SR-44) went back after `./gradlew check` for one to three lint findings, all in the acceptance tests. The builder's code is linted before it stops; the acceptance tests were not, and a round starts both workers again.
