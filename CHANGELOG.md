@@ -1,5 +1,12 @@
 # Changelog
 
+## 18.2.1
+
+- Lesson: the workers of storm-review's SR-48 saw two unsteady tests and wrote them down as not blocking, because they passed when run again: a crash inside Compose ("not found in RectList", seen by the test writer and twice by QA) and a limit of 100 ms that a busy machine breaks (283 ms once). The factory approved, and GitHub's check then failed on that crash. Both had a cause in the tests: they drew on another thread than the app does, and they timed one pass on a shared machine.
+- Change: a test that fails and then passes on the same code is a bug. The builder, the test writer and QA find its cause; the reviewer blocks on one that is still open in the threads or the summaries, whatever it was called. The gates that send it back are the ones that were there.
+- Considered: code that compares the test reports of one version of the code. The builder and the test writer work in one worktree at the same time, so an edit of one during the compile of the other looks the same as an unsteady test, and a false alarm costs a round.
+- Eval result: `factory run again` on `review-full`. SR-48: 0 blocking findings before, 2 now. SR-47, which had no unsteady test: none about one; it raised another blocking finding, on a `risk` without a `head`. The other stages have not been tried yet.
+
 ## 18.2.0
 
 - Lesson: Groupmind, the second product, is a server with Compose apps. The only starter is one module with a command line, so its build was made by hand. Five things stopped it before the doctor said `ok` on every line: byterails cannot be applied to a multiplatform module, which has no source set `main`; Maven Central's refusal (429) for an `androidx` library it never had ended the search before Google's repository was asked; the lint knew only `src/test` as a test folder and no composable; the Compose compiler marks every class of a module, so every package needs `androidx.compose.runtime`; and the screen test function most examples show is deprecated, which fails a build with warnings as errors. Two more were seen before they could: the gate does not look at a JVM target that is not called `jvm`, and the desktop app's libraries differ per operating system, as would its locks. And a ticket that adds a package to a module whose byterails rules name every package fails `byterailsCheck` on every round: the guard keeps `byterails.dsl` from all workers, the ticket writer included, and nothing told the person.

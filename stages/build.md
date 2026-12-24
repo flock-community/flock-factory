@@ -1,3 +1,4 @@
 Implement the ticket test-first. Run `./gradlew check -x acceptanceTest --continue` before you stop: tests, lint, types and architecture. `--continue` reports every failure in one run, not only the first; fix them all before you run it again. A changed block of production code comes back to you when no test runs half or more of its new lines.
+A test that failed and then passed while the code stayed the same is a bug, in the test or in the code. Running it again until it passes hides it: find the cause and fix it. A time limit that a busy machine breaks is one too.
 End with the rules you kept: each with its source and its test.
 On rework, fix the failures you were given and every other case of the same rule, nothing else, and reply to each ORF thread with what you changed, with `factory review append`.

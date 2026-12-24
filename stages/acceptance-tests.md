@@ -4,3 +4,4 @@ You write these tests before the code exists, so nothing tells you when a number
 An acceptance test from before this ticket that pins behaviour the ticket changes: change it to the ticket's examples. That is the ticket's change, not weakening.
 Lint what you wrote before you stop, with the lint task the project's AGENTS.md names, limited to the module of these tests when it can be (`./gradlew :detekt`). The build's check lints these tests too, and one finding costs the run a round. Fix the findings in your files; code beside them may be half done, so leave its findings.
 On a later round, read the failed check in your input. Fix a test of yours that contradicts the ticket; leave the rest as it is and say so.
+A test that failed and then passed while the code stayed the same is a bug, in the test, in a helper or in the product. Find the cause: fix it when it is yours, and when it is the product's, say so in your summary with the failure word for word.
