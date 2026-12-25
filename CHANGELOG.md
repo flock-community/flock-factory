@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.3.2
+
+- Lesson: QA sent storm-review's SR-75 back three times because an open field moved when an event of someone else arrived. An ADR asks that, no example of SR-75 does, and SR-77, two tickets later, is about exactly that. Every example of SR-75 worked in round 1; the rest took more than an hour and an escalation.
+- Change: before QA or the full review blocks on something the ticket's examples do not ask, it searches the other tickets for one that promises it. When one does and this change does not make it worse, it is a `note` that names that ticket.
+- Eval result: `factory run again` on `qa-run`, round 1 of SR-75: approved, rejected before. Two notes, one for SR-76 and one for SR-87, each on the right ticket. The moving field was not named in it, so whether QA would now put that on SR-77 or just did not see it is not known. The line in `review-full` has not been tried yet.
+
 ## 18.3.1
 
 - Lesson: in storm-review's SR-50 both browser test tasks failed once in the builder's first check and never again. The reviewer blocked on it, as 18.2.1 asks. Nobody could make it fail again, the report was overwritten by the next run, and "found and fixed in this diff" could not be met: two more rounds and an escalation, about 40 minutes, with no change to the code in the last of them. The likely cause was outside the change: the machine was out of memory in that same second.
