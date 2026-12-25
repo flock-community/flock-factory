@@ -1,5 +1,11 @@
 # Changelog
 
+## 18.3.1
+
+- Lesson: in storm-review's SR-50 both browser test tasks failed once in the builder's first check and never again. The reviewer blocked on it, as 18.2.1 asks. Nobody could make it fail again, the report was overwritten by the next run, and "found and fixed in this diff" could not be met: two more rounds and an escalation, about 40 minutes, with no change to the code in the last of them. The likely cause was outside the change: the machine was out of memory in that same second.
+- Change: the builder saves the report of such a failure before it runs anything again. A test that nobody can make fail a second time still blocks once; after a search that the builder writes down, the reviewer turns it into a question that does not block, and the person who merges decides.
+- Eval result: `factory run again` on `review-full` of SR-50. Round 1: still blocking. Round 2: approved, with the question for the person; it was rejected before. The lines in `build` and `review-light` have not been tried yet.
+
 ## 18.3.0
 
 - Lesson: the owner, on 2026-12-24, for Groupmind's first runs: "Use fable as llm model in the factory as well."
