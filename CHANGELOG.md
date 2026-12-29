@@ -1,5 +1,14 @@
 # Changelog
 
+## 19.0.0
+
+- Lesson: the owner, on 2026-12-29: "a normal agent can build a ticket in 5 min". Measured in storm-review, 30 starts of the builder over 14 tickets: a first build took 39 minutes, of which 14 were the model and 24 Gradle; a rework 15 minutes, of which 3 were the model and 12 Gradle. The builder ran the full check about 3 times per start, some 6 minutes each also after a one-line change, and `verify-build` then ran it again.
+- Change: the builder runs the tests and the lint of what it touches, and the full check runs once, in `verify-build`. Its stop hook runs `detekt` and no longer `check`, on the owner's request (`hooks/**` is under `humanOnly`). The gate is the same: nothing reaches QA before `./gradlew check` passed.
+- Change: a crash that loses nothing and needs a machine or a setting that no example names is a `note` of QA. SR-98 was sent back twice for a process without a UTF-8 locale. Lost input and wrong answers block as before.
+- Change: the ticket writer orders tickets so that something can be seen or tried soonest. In storm-review's code graph, at least seven tickets came between the first and the first screen.
+- To know: a failure outside the modules the builder thought of is now found by `verify-build`, and costs a round, for the builder and the test writer. `factory run times` shows whether that eats what this saves.
+- Eval result: not run: the `core` suite takes hours. Checked: `factory validate` passes. The next tickets of storm-review are to be compared with the numbers above.
+
 ## 18.3.2
 
 - Lesson: QA sent storm-review's SR-75 back three times because an open field moved when an event of someone else arrived. An ADR asks that, no example of SR-75 does, and SR-77, two tickets later, is about exactly that. Every example of SR-75 worked in round 1; the rest took more than an hour and an escalation.
