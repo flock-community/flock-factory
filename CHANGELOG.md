@@ -1,5 +1,13 @@
 # Changelog
 
+## 19.2.0
+
+- Lesson: the owner, on 2026-12-29: "version 5.6 (please use latest if possible as flag)".
+- Change: `workerDefaults` names `opus` and the foreman (1.7.0), the retro (2.4.0) and the risk grader (1.11.0) name `sonnet`: Claude Code's own names for the latest of each. Seen on 2.1.358: `claude-opus-5-6` and `claude-sonnet-5-6`. No prompt, stage, check or gate changed.
+- To know: the model can now change without a new version of this factory, when Claude Code or the provider moves the name. When rounds or time jump without a change here, look at that first; naming an id pins it again.
+- `factory.yaml` is under `humanOnly`; changed on the owner's request above.
+- Eval result: not run: the `core` suite takes hours. Checked: `factory validate` passes, and Claude Code answers a request with each name.
+
 ## 19.1.0
 
 - Lesson: the owner, on 2026-12-29: "default in main can be opus and sonnet". Since 18.3.0 every worker ran on `claude-fable-5-2`, about twice the price per token. storm-review did not want that and stayed on a branch of its own, `storm-review-18.2`, so every change had to be made twice.
