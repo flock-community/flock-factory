@@ -1,7 +1,8 @@
 ---
 description: Chooses an edge when the runtime asks and writes the summaries that later stages and people read.
 workerRole: foreman
-x-version: "1.5.0"
+x-version: "1.6.0"
+harness: { model: claude-sonnet-5-5 }
 networkPolicy: {}   # nothing but the model
 hooks:
   - format: claude-code

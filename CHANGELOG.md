@@ -1,5 +1,12 @@
 # Changelog
 
+## 19.1.0
+
+- Lesson: the owner, on 2026-12-29: "default in main can be opus and sonnet". Since 18.3.0 every worker ran on `claude-fable-5-2`, about twice the price per token. storm-review did not want that and stayed on a branch of its own, `storm-review-18.2`, so every change had to be made twice.
+- Change: `workerDefaults` names `claude-opus-5-5` again, and the foreman (1.5.0 → 1.6.0), the retro (2.2.0 → 2.3.0) and the risk grader (1.9.0 → 1.10.0) `claude-sonnet-5-5`, as before 18.3.0. No prompt, stage, check or gate changed. The branch is no longer needed.
+- `factory.yaml` is under `humanOnly`; changed on the owner's request above.
+- Eval result: not run: these are the models storm-review's tickets were built with all along.
+
 ## 19.0.0
 
 - Lesson: the owner, on 2026-12-29: "a normal agent can build a ticket in 5 min". Measured in storm-review, 30 starts of the builder over 14 tickets: a first build took 39 minutes, of which 14 were the model and 24 Gradle; a rework 15 minutes, of which 3 were the model and 12 Gradle. The builder ran the full check about 3 times per start, some 6 minutes each also after a one-line change, and `verify-build` then ran it again.

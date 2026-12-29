@@ -1,7 +1,8 @@
 ---
 description: Says for every fixed finding which check could have caught it.
 workerRole: custom
-x-version: "2.2.0"
+x-version: "2.3.0"
+harness: { model: claude-sonnet-5-5 }
 networkPolicy: {}   # nothing but the model
 hooks:
   - format: claude-code
